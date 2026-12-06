@@ -1,0 +1,34 @@
+[Unit]
+Description=OpenLovePDF (Django + Gunicorn)
+After=network.target redis-server.service
+Requires=redis-server.service
+
+[Service]
+Type=notify
+User=idownloadpdf
+Group=www-data
+WorkingDirectory=/var/www/idownloadpdf
+EnvironmentFile=/var/www/idownloadpdf/.env
+Environment=DJANGO_SETTINGS_MODULE=idownloadpdf.production
+ExecStart=/var/www/idownloadpdf/.venv/bin/gunicorn idownloadpdf.wsgi:application \
+    --config /var/www/idownloadpdf/deploy/gunicorn.conf.py
+ExecReload=/bin/kill -s HUP $MAINPID
+KillMode=mixed
+TimeoutStopSec=30
+Restart=on-failure
+RestartSec=3
+
+# Hardening: the app only needs its own directory and a private /tmp.
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/www/idownloadpdf/media /var/www/idownloadpdf/logs
+ReadWritePaths=-/var/www/idownloadpdf/db.sqlite3
+RestrictSUIDSGID=true
+RemoveIPC=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

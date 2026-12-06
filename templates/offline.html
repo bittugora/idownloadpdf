@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F43F5E">
+  <title>Offline — OpenLovePDF</title>
+  <style>
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100svh; margin: 0; display: grid; place-items: center; text-align: center;
+      padding: 1.5rem; font-family: Inter, system-ui, -apple-system, sans-serif;
+      background: radial-gradient(800px 400px at 20% 0%, rgba(244,63,94,.15), transparent 60%), #f8fafc;
+      color: #0f172a;
+    }
+    @media (prefers-color-scheme: dark) {
+      body { background: radial-gradient(800px 400px at 20% 0%, rgba(244,63,94,.25), transparent 60%), #0b1220; color: #e2e8f0; }
+    }
+    main { max-width: 34rem; }
+    img { width: 72px; height: 72px; border-radius: 18px; }
+    h1 { font-size: 1.8rem; margin: 1rem 0 .5rem; letter-spacing: -.02em; }
+    p { line-height: 1.6; color: #64748b; }
+    a { display: inline-block; margin-top: 1.25rem; padding: .8rem 1.3rem; border-radius: 999px;
+        background: linear-gradient(135deg,#f43f5e,#7c3aed); color: #fff; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="/static/img/brand/idownloadpdf-icon.svg" alt="OpenLovePDF" width="72" height="72">
+    <h1>You’re offline</h1>
+    <p>Reconnect to continue converting files. Pages you already visited are still available.</p>
+    <a href="/">Try again</a>
+  </main>
+</body>
+</html>

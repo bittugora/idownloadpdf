@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}OpenLovePDF — Free Online PDF Tools to Merge, Split, Compress & Convert{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <div class="hero__inner">
+      <div>
+        <p class="eyebrow">{{ tool_count }} tools · No install · Files never trained on</p>
+        <h1>Every PDF tool.<br><span class="gradient-text">One open place.</span></h1>
+        <p class="hero__lead">
+          Merge, split, compress, scan and convert PDFs to Word, Excel,
+          PowerPoint, JPG or Markdown and also reverse conversion— right in your browser. Start with one
+          short ad per conversion, or subscribe from $0.25/month for 25 tool uses every day.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn-primary btn-lg" href="{% url 'tools:merge_pdf' %}">Merge PDFs free</a>
+          <a class="btn btn-ghost btn-lg" href="{% url 'core:tools_index' %}">Browse all tools</a>
+        </div>
+        <div class="hero__trust">
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg> Files deleted automatically</span>
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg> No watermarks</span>
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg> No account required to start</span>
+        </div>
+      </div>
+
+      <div class="hero__panel" aria-label="Popular tools">
+        <p class="hero__panel-title">Most used right now</p>
+        <div class="tool-grid" style="grid-template-columns: 1fr 1fr;">
+          {% for tool in popular_tools|slice:":4" %}
+            <a class="tool-tile" href="{% url tool.url_name %}">
+              <div class="tool-tile__top">
+                <span class="tool-tile__badge tool-tile__badge--{{ tool.category }} tool-tile__badge--pop">{{ tool.badge }}</span>
+              </div>
+              <p class="tool-tile__name">{{ tool.label }}</p>
+              <p class="tool-tile__desc">{{ tool.description|truncatechars:62 }}</p>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container py-4" aria-labelledby="popular-heading">
+  <div class="section-head">
+    <div>
+      <h2 id="popular-heading">Start with a popular tool</h2>
+      <p>One click, no sign-up. The free path is one short ad per conversion.</p>
+    </div>
+    <a class="btn btn-ghost btn-sm" href="{% url 'core:tools_index' %}">All {{ tool_count }} tools</a>
+  </div>
+  <div class="tool-grid">
+    {% for tool in popular_tools %}
+      <a class="tool-tile" href="{% url tool.url_name %}">
+        <div class="tool-tile__top">
+          <span class="tool-tile__badge tool-tile__badge--{{ tool.category }}">{{ tool.badge }}</span>
+          {% if tool.accepts %}<span class="chip">{{ tool.accepts }}</span>{% endif %}
+        </div>
+        <p class="tool-tile__name">{{ tool.label }}</p>
+        <p class="tool-tile__desc">{{ tool.description }}</p>
+        <span class="tool-tile__cta">Open tool →</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container py-5" aria-labelledby="categories-heading">
+  <div class="section-head">
+    <div>
+      <h2 id="categories-heading">Everything you need for documents</h2>
+      <p>Grouped so you can find the right converter in seconds.</p>
+    </div>
+  </div>
+  {% for slug, label, description, items in tool_groups %}
+    <div class="category-block" id="{{ slug }}">
+      <h2>{{ label }}</h2>
+      <p class="category-block__desc">{{ description }}</p>
+      <div class="tool-grid">
+        {% for tool in items|slice:":6" %}
+          <a class="tool-tile" href="{% url tool.url_name %}">
+            <div class="tool-tile__top">
+              <span class="tool-tile__badge tool-tile__badge--{{ tool.category }}">{{ tool.badge }}</span>
+            </div>
+            <p class="tool-tile__name">{{ tool.label }}</p>
+            <p class="tool-tile__desc">{{ tool.description }}</p>
+          </a>
+        {% endfor %}
+        {% if items|length > 6 %}
+          <a class="tool-tile" href="{% url 'core:tools_index' %}#{{ slug }}">
+            <div class="tool-tile__top"><span class="tool-tile__badge tool-tile__badge--utilities">+{{ items|length|add:"-6" }}</span></div>
+            <p class="tool-tile__name">More {{ label|lower }}</p>
+            <p class="tool-tile__desc">See every tool in this category.</p>
+            <span class="tool-tile__cta">Browse →</span>
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+</section>
+
+<section class="container pb-5" aria-labelledby="pricing-teaser">
+  <div class="modern-card" style="padding: clamp(1.5rem, 4vw, 2.75rem);">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-6">
+        <p class="eyebrow">Honest monetisation</p>
+        <h2 id="pricing-teaser" style="font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800;">
+          Nothing is secretly free — and that is the point.
+        </h2>
+        <p class="text-secondary mb-3">
+          Every conversion is funded one of two ways. Watch one short sponsored
+          ad for the whole tool run, or subscribe for a daily allowance:
+          <strong>$0.25/month for 25 uses/day</strong>,
+          <strong>$0.50 for 60</strong>, <strong>$0.75 for 90</strong>, or
+          <strong>$1 for 100/day for 3 months</strong>.
+          One conversion counts once, however many files it contains.
+        </p>
+        <div class="d-flex gap-2 flex-wrap">
+          <a class="btn btn-primary" href="{% url 'monetization:pricing' %}">See plans from $0.25</a>
+          <a class="btn btn-ghost" href="{% url 'tools:merge_pdf' %}">Try with an ad</a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="row g-3">
+          <div class="col-6">
+            <div class="account-stat__item" style="text-align:left;padding:1rem;">
+              <span class="account-stat__value">$0.25</span>
+              <span class="account-stat__label">25 uses / day · 1 months</span>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="account-stat__item" style="text-align:left;padding:1rem;">
+              <span class="account-stat__value">$0.50</span>
+              <span class="account-stat__label">50 uses / day · 1 months</span>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="account-stat__item" style="text-align:left;padding:1rem;">
+              <span class="account-stat__value">$0.75</span>
+              <span class="account-stat__label">75 uses / day · 1 months</span>
+            </div>
+          </div>
+
+          <div class="col-6">
+            <div class="account-stat__item" style="text-align:left;padding:1rem;">
+              <span class="account-stat__value">$1</span>
+              <span class="account-stat__label">100 uses / day · 3 months</span>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="account-stat__item" style="text-align:left;padding:1rem;">
+              <span class="account-stat__value">1 ad</span>
+              <span class="account-stat__label">1 conversion, no plan</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container pb-5" aria-labelledby="trust-heading">
+  <div class="section-head">
+    <div>
+      <h2 id="trust-heading">Built for trust</h2>
+      <p>Security and privacy are features, not fine print.</p>
+    </div>
+  </div>
+  <div class="pricing-note">
+    <div class="pricing-note__card">
+      <h3>Your files are temporary</h3>
+      <p>Uploads live in an isolated temporary directory and are deleted automatically. We never use them to train models.</p>
+    </div>
+    <div class="pricing-note__card">
+      <h3>Hardened processing</h3>
+      <p>Every upload is validated by file signature, converted with isolated tools and served with safe headers.</p>
+    </div>
+    <div class="pricing-note__card">
+      <h3>No lock-in</h3>
+      <p>Cancel a plan any time. Keep using the free path with one ad per conversion whenever you need it.</p>
+    </div>
+    <div class="pricing-note__card">
+      <h3>Works everywhere</h3>
+      <p>Desktop, tablet and phone. Installable as an app and usable offline for previously visited pages.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

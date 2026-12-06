@@ -1,0 +1,21 @@
+[Unit]
+Description=OpenLovePDF Celery beat (scheduler)
+After=network.target redis-server.service idownloadpdf-celery.service
+
+[Service]
+Type=simple
+User=idownloadpdf
+Group=www-data
+WorkingDirectory=/var/www/idownloadpdf
+EnvironmentFile=/var/www/idownloadpdf/.env
+Environment=DJANGO_SETTINGS_MODULE=idownloadpdf.production
+ExecStart=/var/www/idownloadpdf/.venv/bin/celery -A celer beat --loglevel=INFO --scheduler django_celery_beat.schedulers:DatabaseScheduler
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,26 @@
+{% if page_obj and page_obj.paginator.num_pages > 1 %}
+<nav class="pagination-wrap" aria-label="Pagination">
+  <ul class="pagination-list">
+    {% if page_obj.has_previous %}
+      <li><a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if request.GET.q %}&amp;q={{ request.GET.q|urlencode }}{% endif %}" rel="prev">Previous</a></li>
+    {% endif %}
+    {% for num in page_obj.paginator.page_range %}
+      {% if num == page_obj.number %}
+        <li><span class="page-link page-link--current" aria-current="page">{{ num }}</span></li>
+      {% elif num > page_obj.number|add:"-3" and num < page_obj.number|add:"3" %}
+        <li><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+      {% endif %}
+    {% endfor %}
+    {% if page_obj.has_next %}
+      <li><a class="page-link" href="?page={{ page_obj.next_page_number }}{% if request.GET.q %}&amp;q={{ request.GET.q|urlencode }}{% endif %}" rel="next">Next</a></li>
+    {% endif %}
+  </ul>
+</nav>
+<style>
+  .pagination-wrap { margin: 2rem 0 0; }
+  .pagination-list { list-style: none; display: flex; gap: .35rem; justify-content: center; flex-wrap: wrap; padding: 0; margin: 0; }
+  .page-link { display: inline-flex; min-width: 40px; height: 40px; align-items: center; justify-content: center; padding: 0 .7rem; border-radius: 999px; border: 1px solid var(--border-color); background: var(--surface-raised); color: var(--text-secondary); text-decoration: none; font-size: .85rem; font-weight: 600; }
+  .page-link:hover { border-color: var(--primary-color); color: var(--brand-rose-dark); }
+  .page-link--current { background: var(--gradient-primary); border-color: transparent; color: #fff; }
+</style>
+{% endif %}

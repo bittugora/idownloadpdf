@@ -1,0 +1,14 @@
+{% load static %}
+{% if latest_posts %}
+  <section class="latest-posts" aria-labelledby="latest-posts-heading">
+    <h2 id="latest-posts-heading">Latest guides</h2>
+    <ul class="latest-posts__list">
+      {% for item in latest_posts %}
+        <li>
+          <a href="{{ item.get_absolute_url }}">{{ item.title }}</a>
+          <time datetime="{{ item.publish|date:'c' }}">{{ item.publish|date:"M j, Y" }}</time>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}

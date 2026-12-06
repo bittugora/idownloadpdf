@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Log in — OpenLovePDF{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="auth-shell">
+    <div class="auth-card">
+      <h1>Welcome back</h1>
+      <p class="auth-lede">Sign in to use your plan, daily allowance and receipts.</p>
+
+      {% if form.non_field_errors %}
+        <div class="flash flash--error mb-3">{{ form.non_field_errors|first }}</div>
+      {% endif %}
+
+      <form method="post" class="auth-form" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        <div>
+          <label for="{{ form.username.id_for_label }}">Email</label>
+          {{ form.username }}
+          {{ form.username.errors }}
+        </div>
+        <div>
+          <label for="{{ form.password.id_for_label }}">Password</label>
+          {{ form.password }}
+          {{ form.password.errors }}
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Log in</button>
+        <p class="small muted text-center mb-0">
+          <a href="{% url 'monetization:password_reset' %}">Forgot your password?</a>
+        </p>
+      </form>
+
+      <p class="auth-alt">
+        New here? <a href="{% url 'monetization:signup' %}?next={{ next|urlencode }}">Create an account</a>
+      </p>
+      <ul class="auth-benefits">
+        <li>Plans from $0.25/month — 30 tool uses every day</li>
+        <li>Or use the free path: one short ad per conversion</li>
+        <li>Files deleted automatically</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% load static %}
+{% load blog_tags %}
+
+{% block title %}{% trans 'lorem_title' %} — Lorem Ipsum Generator{% endblock %}
+
+{% block content %}
+<div class="container py-5 mt-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold text-gradient">{% trans 'lorem_title' %}</h1>
+        <p class="lead text-secondary">{% trans 'lorem_subtitle' %}</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="modern-card">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-4">
+                        <label for="paragraphs" class="form-label fw-bold">Number of Paragraphs</label>
+                        <input type="number" class="form-control" name="paragraphs" id="paragraphs" value="3" min="1" max="50">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" class="me-2" viewBox="0 0 24 24">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        Generate Lorem Ipsum
+                    </button>
+                </form>
+            </div>
+
+            {% if lorem_ipsum_text %}
+            <div class="modern-card mt-4">
+                <h3 class="card-title">✅ Generated Text</h3>
+                <div class="card-text" id="generatedText" style="line-height: 1.8;">
+                    {{ lorem_ipsum_text|safe }}
+                </div>
+                <button class="btn btn-secondary mt-3" onclick="navigator.clipboard.writeText(document.getElementById('generatedText').innerText); this.textContent='Copied!'; setTimeout(() => this.textContent='Copy Text', 2000);">
+                    Copy Text
+                </button>
+            </div>
+            {% endif %}
+
+            {% if tool_attachment %}
+            <div class="modern-card mt-4">
+                <h3 class="card-title">About Lorem Ipsum Generator</h3>
+                <div class="card-text">{{ tool_attachment.body|markdown }}</div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

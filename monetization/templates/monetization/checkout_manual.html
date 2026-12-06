@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Complete your subscription — OpenLovePDF{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="checkout-shell">
+    <div class="checkout-card">
+      <p class="eyebrow">Almost there</p>
+      <h1>{{ plan.name }} — {{ plan.price_display }}{% if plan.billing_months == 3 %} for 3 months{% else %}/month{% endif %}</h1>
+      <p class="checkout-price">{{ plan.daily_file_limit }} tool uses / day</p>
+
+      <div class="checkout-pending">
+        <p><strong>Card checkout is not enabled yet on this deployment.</strong></p>
+        <p>
+          Your request has been recorded. To activate the plan immediately, contact
+          <a href="mailto:{{ SUPPORT_EMAIL }}">{{ SUPPORT_EMAIL }}</a> and mention your
+          account email: <strong>{{ user.email }}</strong>.
+        </p>
+        <p class="mb-0">
+          We can also send a bank-transfer invoice. Plans are activated manually
+          within one business day, and the paid period starts on activation.
+        </p>
+      </div>
+
+      <div class="mt-4 d-flex gap-2 justify-content-center flex-wrap">
+        <a class="btn btn-primary" href="{% url 'core:tools_index' %}">Keep using the free ad path</a>
+        <a class="btn btn-ghost" href="{% url 'monetization:account' %}">Go to my account</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,175 @@
+<!doctype html>
+{% load i18n %}
+{% load static %}
+{% load meta %}
+{% load url_tags %}
+{% load ad_tags %}
+{% load pwa %}
+
+{% get_current_language as LANGUAGE_CODE %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+<html lang="{{ LANGUAGE_CODE|default:'en' }}"
+      dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}"
+      prefix="og: https://ogp.me/ns#">
+<head>
+  {% progressive_web_app_meta %}
+  <title>{% block title %}{{ seo_site_name }}{% endblock %}</title>
+
+  <meta name="description" content="{% if meta.description %}{{ meta.description|striptags|truncatechars:160 }}{% else %}{{ seo_default_description }}{% endif %}">
+  {% if meta.keywords %}<meta name="keywords" content="{{ meta.keywords|join:', ' }}">{% endif %}
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="{{ seo_canonical }}">
+  <meta property="og:type" content="{% if post %}article{% else %}website{% endif %}">
+  <meta property="og:site_name" content="{{ seo_site_name }}">
+  <meta property="og:url" content="{{ seo_canonical }}">
+  <meta property="og:title" content="{% if meta.title %}{{ meta.title }}{% else %}{% block og_title %}{{ seo_site_name }}{% endblock %}{% endif %}">
+  <meta property="og:description" content="{% if meta.description %}{{ meta.description|striptags|truncatechars:160 }}{% else %}{{ seo_default_description }}{% endif %}">
+  <meta property="og:image" content="{% if meta.image %}{{ meta.image|absolute_url:request }}{% else %}{{ seo_default_image }}{% endif %}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="{{ LANGUAGE_CODE|default:'en' }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@idownloadpdf">
+  <meta name="twitter:title" content="{% if meta.title %}{{ meta.title }}{% else %}{{ seo_site_name }}{% endif %}">
+  <meta name="twitter:description" content="{% if meta.description %}{{ meta.description|striptags|truncatechars:160 }}{% else %}{{ seo_default_description }}{% endif %}">
+  <meta name="twitter:image" content="{% if meta.image %}{{ meta.image|absolute_url:request }}{% else %}{{ seo_default_image }}{% endif %}">
+  <link rel="alternate" hreflang="{{ LANGUAGE_CODE|default:'en' }}" href="{{ seo_canonical }}">
+  <link rel="alternate" hreflang="x-default" href="{{ seo_canonical }}">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  {% if GOOGLE_SITE_VERIFICATION %}<meta name="google-site-verification" content="{{ GOOGLE_SITE_VERIFICATION }}">{% endif %}
+  {% if BING_SITE_VERIFICATION %}<meta name="msvalidate.01" content="{{ BING_SITE_VERIFICATION }}">{% endif %}
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="{{ BRAND_NAME }}">
+  <meta name="theme-color" content="#F43F5E" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)">
+  <meta name="format-detection" content="telephone=no">
+
+  <link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/brand/idownloadpdf-32.png' %}">
+  <link rel="icon" type="image/png" sizes="192x192" href="{% static 'img/brand/idownloadpdf-192.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "{{ BRAND_NAME|escapejs }}",
+    "url": "{{ seo_canonical|escapejs }}",
+    "description": "{{ seo_default_description|escapejs }}"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "{{ BRAND_NAME|escapejs }}",
+    "url": "{{ seo_canonical|escapejs }}",
+    "logo": "{{ seo_default_image|escapejs }}",
+    "sameAs": [
+      "{{ social_links.facebook|escapejs }}",
+      "{{ social_links.x|escapejs }}",
+      "{{ social_links.linkedin|escapejs }}"
+    ]
+  }
+  </script>
+
+  {% for tag in meta.schemaorg_tags %}
+    <script type="application/ld+json">{{ tag.jsonld|safe }}</script>
+  {% endfor %}
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
+        crossorigin="anonymous">
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+  <link rel="stylesheet" href="{% static 'css/modern.css' %}">
+  <link rel="stylesheet" href="{% static 'css/blog.css' %}">
+  <link rel="stylesheet" href="{% static 'css/monetization.css' %}">
+  <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+  <link rel="stylesheet" href="{% static 'css/brand.css' %}">
+
+  <script>
+    /* Apply the saved theme before first paint to avoid a white flash. */
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var dark = saved ? saved === 'dark'
+          : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        /* Restore the footer state before paint. */
+        if (localStorage.getItem('olp-footer-collapsed') === '1') {
+          document.documentElement.classList.add('footer-collapsed');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  {% block meta %}{% endblock %}
+  {% block extraheads %}{% endblock %}
+</head>
+
+<body class="body">
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% include 'navbar.html' %}
+
+  {% if messages %}
+    <div class="flash-stack" role="status" aria-live="polite">
+      {% for message in messages %}
+        <div class="flash flash--{{ message.tags|default:'info' }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <main class="main-content" id="main">
+    {% block content %}{% endblock %}
+    {% if not post %}{% ad_slot 'global' %}{% endif %}
+  </main>
+
+  {% include 'includes/footer.html' %}
+  {% include 'monetization/includes/paywall_modal.html' %}
+  {% include 'includes/cookie_notice.html' %}
+
+  <div class="network-status" id="networkStatus" role="status" aria-live="polite" hidden>
+    You are offline. Previously visited pages remain available.
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+          crossorigin="anonymous"></script>
+  <script src="{% static 'js/main.js' %}?v=20261205" defer></script>
+  <script src="{% static 'js/theme-switcher.js' %}" defer></script>
+  <script src="{% static 'js/pwa.js' %}" defer></script>
+  <script src="{% static 'js/monetization.js' %}?v=20261205" defer></script>
+
+  {{ entitlement.as_dict|json_script:"olp-entitlement" }}
+  <script>
+    window.OPENLOVEPDF = {
+      brand: "{{ BRAND_NAME|escapejs }}",
+      statusUrl: "{% url 'monetization:api_status' %}",
+      adRequestUrl: "{% url 'monetization:ad_request' %}",
+      adCompleteUrl: "{% url 'monetization:ad_complete' %}",
+      pricingUrl: "{% url 'monetization:pricing' %}",
+      paywallUrl: "{% url 'monetization:paywall' %}",
+      loginUrl: "{% url 'monetization:login' %}",
+      signupUrl: "{% url 'monetization:signup' %}",
+      csrfToken: "{{ csrf_token }}",
+      adClient: "{{ ad_client|default:''|escapejs }}",
+      adSlot: "{{ ad_slot|default:''|escapejs }}",
+      gaId: "{{ ANALYTICS_ID|default:''|escapejs }}",
+      staff: {% if user.is_staff %}true{% else %}false{% endif %},
+      entitlement: (function () { try { return JSON.parse(document.getElementById("olp-entitlement").textContent); } catch (e) { return null; } })()
+    };
+  </script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

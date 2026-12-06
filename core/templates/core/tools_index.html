@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}All PDF tools — OpenLovePDF{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <header class="page-head">
+    <p class="eyebrow">{{ tool_count }} tools, one place</p>
+    <h1>All OpenLovePDF tools</h1>
+    <p class="page-deck">
+      Find any converter or PDF utility in seconds. Every tool runs on the same
+      privacy-first pipeline: validated upload, isolated processing, automatic
+      deletion.
+    </p>
+  </header>
+
+  <nav class="chip-row" aria-label="Jump to a category">
+    {% for slug, label, description, items in tool_groups %}
+      <a class="chip" href="#{{ slug }}">{{ label }} ({{ items|length }})</a>
+    {% endfor %}
+  </nav>
+
+  {% for slug, label, description, items in tool_groups %}
+    <section class="category-block" id="{{ slug }}" aria-labelledby="{{ slug }}-heading">
+      <h2 id="{{ slug }}-heading">{{ label }}</h2>
+      <p class="category-block__desc">{{ description }}</p>
+      <div class="tool-grid">
+        {% for tool in items %}
+          <a class="tool-tile" href="{% url tool.url_name %}">
+            <div class="tool-tile__top">
+              <span class="tool-tile__badge tool-tile__badge--{{ tool.category }}">{{ tool.badge }}</span>
+              {% if tool.accepts %}<span class="chip">{{ tool.accepts }}</span>{% endif %}
+            </div>
+            <p class="tool-tile__name">{{ tool.label }}</p>
+            <p class="tool-tile__desc">{{ tool.description }}</p>
+            <span class="tool-tile__cta">Open →</span>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+  {% endfor %}
+</div>
+{% endblock %}

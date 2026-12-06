@@ -1,0 +1,23 @@
+[Unit]
+Description=OpenLovePDF Celery worker (cleanup tasks)
+After=network.target redis-server.service
+Requires=redis-server.service
+
+[Service]
+Type=simple
+User=idownloadpdf
+Group=www-data
+WorkingDirectory=/var/www/idownloadpdf
+EnvironmentFile=/var/www/idownloadpdf/.env
+Environment=DJANGO_SETTINGS_MODULE=idownloadpdf.production
+ExecStart=/var/www/idownloadpdf/.venv/bin/celery -A celer worker --loglevel=INFO --concurrency=2
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/www/idownloadpdf/media /var/www/idownloadpdf/logs
+
+[Install]
+WantedBy=multi-user.target

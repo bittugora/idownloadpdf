@@ -1,0 +1,26 @@
+{% if ad %}
+  <aside class="post-ad" aria-label="Sponsored content">
+    <span class="post-ad__label">Sponsored</span>
+    {% if ad.media_type == 'image' and ad.media_url %}
+      {% if ad.target_url %}
+        <a href="{{ ad.target_url }}" target="_blank" rel="noopener noreferrer sponsored">
+          <img src="{{ ad.media_url }}" alt="{{ ad.name }}" loading="lazy" decoding="async">
+        </a>
+      {% else %}
+        <img src="{{ ad.media_url }}" alt="{{ ad.name }}" loading="lazy" decoding="async">
+      {% endif %}
+    {% elif ad.media_type == 'video' and ad.media_url %}
+      <video src="{{ ad.media_url }}" controls preload="metadata" playsinline></video>
+      {% if ad.target_url %}
+        <a class="post-ad__link" href="{{ ad.target_url }}" target="_blank" rel="noopener noreferrer sponsored">Learn more</a>
+      {% endif %}
+    {% elif ad.media_type == 'audio' and ad.media_url %}
+      <audio src="{{ ad.media_url }}" controls preload="metadata"></audio>
+      {% if ad.target_url %}
+        <a class="post-ad__link" href="{{ ad.target_url }}" target="_blank" rel="noopener noreferrer sponsored">Learn more</a>
+      {% endif %}
+    {% elif ad.html_code %}
+      <div class="post-ad__html">{{ ad.html_code|safe }}</div>
+    {% endif %}
+  </aside>
+{% endif %}

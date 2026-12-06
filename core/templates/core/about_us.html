@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}About OpenLovePDF — private, honest PDF tools{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="article-main">
+    <header class="page-head" style="text-align:left">
+      <p class="eyebrow">About us</p>
+      <h1>Documents should be simple. Privacy should not be a premium feature.</h1>
+      <p class="page-deck">
+        OpenLovePDF is an independent, bootstrapped toolkit for people who work
+        with PDFs every day — students, freelancers, small teams and anyone who
+        has ever shouted at a scanner.
+      </p>
+    </header>
+
+    <div class="article-body">
+      <h2>What we believe</h2>
+      <ul>
+        <li><strong>Files are yours.</strong> Uploads are processed in an isolated temporary directory and deleted automatically. We never train models on them, sell them or hand them to advertisers.</li>
+        <li><strong>Nothing is secretly free.</strong> Every conversion is funded by one short sponsored ad per conversion, or by a monthly plan with a daily tool-use allowance. Saying that out loud is cheaper for everyone than dark patterns.</li>
+        <li><strong>Fast beats bloated.</strong> Server-side conversion with real engines (Ghostscript, LibreOffice, pypdf, PyMuPDF, Tesseract) keeps output faithful and works on phones that would choke on heavy in-browser WASM.</li>
+        <li><strong>Accessible by default.</strong> Keyboard navigation, readable contrast, reduced-motion support and 20 interface languages.</li>
+      </ul>
+
+      <h2>How the free path works</h2>
+      <p>
+        Choose a tool, add your files and watch one short ad to unlock that
+        conversion. Prefer to skip ads? Plans start at <strong>$0.25 per month for 25
+        tool uses per day</strong>. $0.50 gives 50, $0.75 gives 75, and $1 gives
+        100 uses per day for three months.
+        Cancel any time.
+      </p>
+
+      <h2>What we do with your data</h2>
+      <p>
+        We keep the minimum needed to run the service: a session cookie for
+        quotas, an account record if you subscribe, and anonymous counters for
+        reliability. Read the full detail in our
+        <a href="{% url 'core:privacy_policy' %}">Privacy Policy</a>.
+      </p>
+
+      <h2>Feedback and bugs</h2>
+      <p>
+        Found a file that converts badly? Tell us which tool and roughly when —
+        we investigate every report. Email
+        <a href="mailto:{{ SUPPORT_EMAIL }}">{{ SUPPORT_EMAIL }}</a> or use the
+        <a href="{% url 'core:contact_us' %}">contact form</a>.
+      </p>
+
+      <h2>Independence</h2>
+      <p>
+        OpenLovePDF is not affiliated with any other PDF brand. Product names and
+        trademarks mentioned on the site belong to their respective owners.
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

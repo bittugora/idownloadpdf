@@ -1,0 +1,63 @@
+# Local development settings
+.env
+*.env
+logs/
+*.venv
+
+# Agent files
+__agent__/
+
+# Database
+db.sqlite3
+*.sqlite3
+*.db
+
+# Static files (usually collected with `python manage.py collectstatic`)
+staticfiles/
+pdfsizeopt/
+.vscode/
+.idea/
+# Media files (usually uploaded by users)
+
+# Other folder
+.claude/
+.agent/
+.vscode/
+.idea/
+# Virtual environment
+.venv
+
+
+__pycache__
+#pyc files
+*.cpython
+*.pyc
+*.cpy
+*Zone.Identifier
+
+
+
+#Document files
+*.pdf
+*.doc
+*.docx
+*.xls
+*.xlsx
+err2.txt
+error_log.txt
+
+LC_MESSAGES/
+*.po
+*.mo
+django.po
+django.mo
+
+
+PDF_to_JSON.json
+uploaded_json.json
+ghostscript/gs_10.03.1_amd64_snap.tgz
+
+
+old-scan_to_pdf.html
+old-scan_to_pdf_include.html
+old-scan_to_pdf.py

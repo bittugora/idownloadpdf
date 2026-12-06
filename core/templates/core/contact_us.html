@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Contact OpenLovePDF{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="auth-shell">
+    <div class="auth-card">
+      <p class="eyebrow">Contact</p>
+      <h1>Talk to a human</h1>
+      <p class="auth-lede">
+        Bug reports, billing questions, accessibility issues or partnership
+        ideas — we read everything.
+      </p>
+
+      {% if messages %}
+        {% for message in messages %}
+          <div class="flash flash--{{ message.tags|default:'info' }} mb-3">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+
+      <form method="post" class="auth-form" novalidate>
+        {% csrf_token %}
+        {{ form.website }}
+        <div>
+          <label for="{{ form.name.id_for_label }}">Your name</label>
+          {{ form.name }}
+          {{ form.name.errors }}
+        </div>
+        <div>
+          <label for="{{ form.email.id_for_label }}">Email</label>
+          {{ form.email }}
+          {{ form.email.errors }}
+        </div>
+        <div>
+          <label for="{{ form.subject.id_for_label }}">Subject</label>
+          {{ form.subject }}
+          {{ form.subject.errors }}
+        </div>
+        <div>
+          <label for="{{ form.message.id_for_label }}">Message</label>
+          {{ form.message }}
+          {{ form.message.errors }}
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Send message</button>
+      </form>
+
+      <p class="auth-alt">
+        Prefer email? <a href="mailto:{{ SUPPORT_EMAIL }}">{{ SUPPORT_EMAIL }}</a><br>
+        <span class="small muted">We reply within one business day.</span>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

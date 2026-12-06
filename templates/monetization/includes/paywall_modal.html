@@ -1,0 +1,60 @@
+{% load static %}
+<div class="paywall-modal" id="paywallModal" hidden aria-hidden="true" role="dialog" data-locked="true"
+     aria-modal="true" aria-labelledby="paywallTitle"
+     data-next-url="{% if next_url %}{{ next_url }}{% endif %}">
+  <div class="paywall-modal__backdrop"></div>
+  <div class="paywall-modal__card" role="document">
+    <header class="paywall-modal__head">
+      <span class="paywall-modal__eyebrow">One tool · one unlock</span>
+      <h2 id="paywallTitle">Unlock this conversion</h2>
+      <p id="paywallMessage">
+        One short ad unlocks this entire tool run — even if you upload several
+        files at once. Nothing about your files is stored or shared.
+      </p>
+    </header>
+
+    <div class="paywall-options">
+      <section class="paywall-option paywall-option--ad">
+        <div class="paywall-option__badge">Option 1</div>
+        <h3>Watch a short ad</h3>
+        <p>Unlock <strong>one full conversion</strong>. Merge 10 PDFs or split one: it is still one unlock.</p>
+        <button type="button" class="btn btn-primary btn-block" id="watchAdButton">
+          <span class="btn-label">Watch ad &amp; unlock</span>
+        </button>
+        <p class="paywall-option__meta" id="adHint">
+          {% if entitlement %}You have {{ entitlement.ad_credits }} ad unlock{{ entitlement.ad_credits|pluralize }} ready today.{% endif %}
+        </p>
+      </section>
+
+      <section class="paywall-option paywall-option--plan">
+        <div class="paywall-option__badge">Option 2</div>
+        <h3>Subscribe from $0.25/month</h3>
+        <p>30 uses/day for $0.25 · 60 for $0.50 · 90 for $0.75 · 100/day for $1 for 3 months.</p>
+        <a class="btn btn-ghost btn-block" href="{% url 'monetization:pricing' %}?next={{ request.get_full_path|urlencode }}">
+          Compare plans
+        </a>
+        <p class="paywall-option__meta">
+          This unlock window stays open until the ad finishes or you subscribe.
+          Use your browser's back button if you need to leave.
+        </p>
+      </section>
+    </div>
+
+    <div class="paywall-ad-stage" id="paywallAdStage" hidden>
+      <div class="paywall-ad-stage__frame" id="paywallAdFrame" aria-live="polite">
+        <div class="house-ad">
+          <p class="house-ad__eyebrow">Sponsored</p>
+          <h4>Skip the ads — from $0.25/month</h4>
+          <p>30 tool uses every day, every tool, priority processing.</p>
+          <a class="btn btn-primary btn-sm" href="{% url 'monetization:pricing' %}">See plans</a>
+        </div>
+      </div>
+      <p class="paywall-ad-stage__count" id="paywallAdCount">Preparing ad…</p>
+    </div>
+
+    <footer class="paywall-modal__foot">
+      <a href="{% url 'monetization:login' %}?next={{ request.get_full_path|urlencode }}">Already subscribed? Sign in</a>
+      <a href="{% url 'core:privacy_policy' %}" target="_blank" rel="noopener">How files are handled</a>
+    </footer>
+  </div>
+</div>

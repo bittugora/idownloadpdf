@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Plans & pricing — OpenLovePDF{% endblock %}
+
+{% block extraheads %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "OpenLovePDF plans",
+    "description": "Ad-supported free access, or plans from $0.25/month for 25 tool uses per day.",
+    "brand": {"@type": "Brand", "name": "OpenLovePDF"},
+    "offers": [
+      {% for plan in plans %}{% if plan.price_cents %}
+      {
+        "@type": "Offer",
+        "name": "{{ plan.name|escapejs }}",
+        "price": "{{ plan.price_amount }}",
+        "priceCurrency": "USD",
+        "url": "{{ request.scheme }}://{{ request.get_host }}{% url 'monetization:pricing' %}",
+        "availability": "https://schema.org/InStock"
+      }{% if not forloop.last %},{% endif %}
+      {% endif %}{% endfor %}
+    ]
+  }
+  </script>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <header class="pricing-hero">
+    <p class="eyebrow">Simple, honest pricing</p>
+    <h1>One tool. One unlock. No per-file counting.</h1>
+    <p>
+      A conversion counts once, even when you merge ten PDFs or batch-convert a
+      whole folder. Unregistered visitors and the Free plan unlock each
+      conversion with <strong>one short ad</strong>. Paid plans remove the ads
+      and include a daily number of tool uses.
+    </p>
+    {% if entitlement and entitlement.plan_code %}
+      <p class="mt-3 small muted">
+        You are on <strong>{{ entitlement.plan_name }}</strong>
+        {% if entitlement.daily_limit %}
+          — {{ entitlement.remaining_today }} of {{ entitlement.daily_limit }} uses left today.
+        {% else %}
+          — ad-supported access.
+        {% endif %}
+        <a href="{% url 'monetization:account' %}">Manage plan</a>
+      </p>
+    {% endif %}
+  </header>
+
+  {% if plans %}
+    <div class="pricing-grid">
+      {% for plan in plans %}
+        <article class="plan-card {% if plan.is_featured %}plan-card--featured{% endif %}">
+          {% if plan.is_featured %}<span class="plan-card__flag">Most popular</span>{% endif %}
+          <h2 class="plan-card__name">{{ plan.name }}</h2>
+          <p class="plan-card__tagline">{{ plan.tagline }}</p>
+
+          <div class="plan-card__price">
+            <span class="plan-card__amount">{{ plan.price_display }}</span>
+            <span class="plan-card__period">
+              {% if plan.price_cents == 0 %}/ forever{% elif plan.billing_months == 3 %}one-time / 3 months{% else %}/ month{% endif %}
+            </span>
+          </div>
+
+          <span class="plan-card__rate">
+            {% if plan.daily_file_limit %}{{ plan.daily_file_limit }} tool uses every day{% else %}1 ad per conversion{% endif %}
+          </span>
+
+          <ul class="plan-card__features">
+            {% for feature in plan.features %}<li>{{ feature }}</li>{% endfor %}
+          </ul>
+
+          {% if plan.price_cents == 0 %}
+            {% if user.is_authenticated %}
+              {% if entitlement.plan_code == 'free' %}
+                <span class="btn btn-ghost btn-block" aria-disabled="true">Current plan</span>
+              {% else %}
+                <form method="post" action="{% url 'monetization:activate_free' %}">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-ghost btn-block">Switch to Free</button>
+                </form>
+              {% endif %}
+            {% else %}
+              <a class="btn btn-ghost btn-block"
+                 href="{% url 'monetization:signup' %}?next={% url 'monetization:pricing' %}">
+                Create free account
+              </a>
+            {% endif %}
+          {% else %}
+            {% if user.is_authenticated %}
+              <a class="btn btn-primary btn-block"
+                 href="{% url 'monetization:checkout' plan.code %}">
+                Select plan
+              </a>
+            {% else %}
+              <a class="btn btn-primary btn-block"
+                 href="{% url 'monetization:signup' %}?next={% url 'monetization:checkout' plan.code %}">
+                Subscribe
+              </a>
+            {% endif %}
+            <p class="plan-card__fine">
+              {% if plan.billing_months == 3 %}One payment of {{ plan.price_display }} covers 3 months{% else %}Cancel anytime{% endif %}
+            </p>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <h2>Plans are being set up</h2>
+      <p>Run <code>python manage.py seed_plans</code> to create the five plans, or use the free ad path.</p>
+      <a class="btn btn-primary" href="{% url 'core:tools_index' %}">Start with a tool</a>
+    </div>
+  {% endif %}
+
+  <section class="pricing-note" aria-label="How billing works">
+    <div class="pricing-note__card">
+      <h3>One ad = one conversion</h3>
+      <p>Watch one short sponsored ad and unlock one complete tool run. Merge 10 PDFs or split a 200-page document — it is still one unlock.</p>
+    </div>
+    <div class="pricing-note__card">
+      <h3>What counts as a tool use?</h3>
+      <p>One completed conversion. A merge of five files is one use; a batch split that produces many outputs is one use.</p>
+    </div>
+    <div class="pricing-note__card">
+      <h3>Free plan vs no account</h3>
+      <p>Both use ads. A free account keeps your history and makes upgrading easy; no account is needed to start.</p>
+    </div>
+    <div class="pricing-note__card">
+      <h3>Privacy &amp; file deletion</h3>
+      <p>Uploads are processed in an isolated temporary directory and deleted automatically. We never train models on your files.</p>
+    </div>
+  </section>
+
+  <section class="mt-5" aria-labelledby="pricing-faq">
+    <h2 id="pricing-faq" class="mb-3">Frequently asked questions</h2>
+    <div class="pricing-note">
+      <div class="pricing-note__card">
+        <h3>Do unused uses roll over?</h3>
+        <p>No. Daily allowances reset at midnight UTC to keep pricing predictable.</p>
+      </div>
+      <div class="pricing-note__card">
+        <h3>Can I cancel or change plans?</h3>
+        <p>Yes. Upgrades take effect immediately; cancellations stop at the end of the paid period.</p>
+      </div>
+      <div class="pricing-note__card">
+        <h3>What is the $1 / 3-month pass?</h3>
+        <p>One $1 payment gives 100 tool uses every day for three months — the best price per use.</p>
+      </div>
+      <div class="pricing-note__card">
+        <h3>Payments</h3>
+        <p>{% if payments_enabled %}Card payments are handled by Stripe. We never see your card details.{% else %}Card payments are being enabled. Contact {{ SUPPORT_EMAIL }} for an invoice or bank transfer.{% endif %}</p>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

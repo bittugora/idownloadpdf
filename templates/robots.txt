@@ -1,0 +1,24 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /rosetta/
+Disallow: /django-check-seo/
+Disallow: /ckeditor/
+Disallow: /account/
+Disallow: /login/
+Disallow: /signup/
+Disallow: /logout/
+Disallow: /pricing/checkout/
+Disallow: /pricing/webhook/
+Disallow: /monetization/
+Disallow: /paywall/
+Disallow: /*-file/
+Disallow: /*_include/
+Disallow: /*?*sort=
+Disallow: /*?*utm_
+
+# Ads crawlers need to see ads.txt (served at /ads.txt).
+User-agent: Mediapartners-Google
+Allow: /
+
+Sitemap: https://idownloadpdf.com/sitemap.xml

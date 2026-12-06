@@ -1,0 +1,12 @@
+{% load static %}
+<div class="cookie-notice" id="cookieNotice" hidden>
+  <p>
+    We use a small number of cookies for sign-in, quotas and — with your choice —
+    ads and analytics. Files you upload are never used for advertising.
+    <a href="{% url 'core:privacy_policy' %}#cookies">Learn more</a>
+  </p>
+  <div class="cookie-notice__actions">
+    <button type="button" class="btn btn-ghost btn-sm" data-cookie-choice="essential">Essential only</button>
+    <button type="button" class="btn btn-primary btn-sm" data-cookie-choice="all">Accept all</button>
+  </div>
+</div>

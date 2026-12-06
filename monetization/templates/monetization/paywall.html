@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}One tool, one unlock — OpenLovePDF{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, follow">{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="checkout-shell">
+    <div class="checkout-card">
+      <p class="eyebrow">One tool · one unlock</p>
+      <h1>Unlock this conversion</h1>
+      <p class="muted">
+        One short ad unlocks this entire tool run — even if it contains several
+        files. Prefer no ads? A plan starts at $0.25/month.
+      </p>
+
+      <div class="paywall-options mt-4">
+        <section class="paywall-option paywall-option--ad">
+          <span class="paywall-option__badge">Option 1</span>
+          <h3>Watch one short ad</h3>
+          <p>Unlock one full conversion. Merging several PDFs still counts as one unlock.</p>
+          <button type="button" class="btn btn-primary btn-block" id="paywallPageWatch">
+            <span class="btn-label">Watch ad &amp; unlock</span>
+          </button>
+          <p class="paywall-option__meta">The ad player opens in a popup on this page.</p>
+        </section>
+
+        <section class="paywall-option paywall-option--plan">
+          <span class="paywall-option__badge">Option 2</span>
+          <h3>Subscribe from $0.25/month</h3>
+          <p>30 uses/day for $0.25 · 60 for $0.50 · 90 for $0.75 · 100/day for $1 for 3 months.</p>
+          <a class="btn btn-ghost btn-block" href="{% url 'monetization:pricing' %}">Compare plans</a>
+        </section>
+      </div>
+
+      <p class="small muted">
+        Sign in to keep your plan and daily allowance in sync across devices.
+        <a href="{% url 'monetization:login' %}?next={{ next_url|urlencode }}">Log in</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById("paywallPageWatch")?.addEventListener("click", function () {
+    if (window.OpenLovePDF && window.OpenLovePDF.openPaywall) {
+      window.OpenLovePDF.openPaywall();
+    }
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Create your account — OpenLovePDF{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="auth-shell">
+    <div class="auth-card">
+      <h1>Create your account</h1>
+      <p class="auth-lede">
+        One account keeps your plan and daily allowance in sync on every device.
+        No credit card needed to start with ads.
+      </p>
+
+      <form method="post" class="auth-form" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        <div>
+          <label for="{{ form.email.id_for_label }}">Email</label>
+          {{ form.email }}
+          {{ form.email.errors }}
+        </div>
+        <div>
+          <label for="{{ form.password1.id_for_label }}">Password</label>
+          {{ form.password1 }}
+          {{ form.password1.errors }}
+          <p class="helptext">{{ form.password1.help_text }}</p>
+        </div>
+        <div>
+          <label for="{{ form.password2.id_for_label }}">Confirm password</label>
+          {{ form.password2 }}
+          {{ form.password2.errors }}
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Create account</button>
+      </form>
+
+      <p class="auth-alt">
+        Already have an account? <a href="{% url 'monetization:login' %}?next={{ next|urlencode }}">Log in</a>
+      </p>
+      <ul class="auth-benefits">
+        <li>Start free with one ad per conversion</li>
+        <li>Upgrade any time from $0.25/month</li>
+        <li>Cancel in two clicks</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

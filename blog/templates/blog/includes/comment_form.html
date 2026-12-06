@@ -1,0 +1,24 @@
+<form class="comment-form" action="{% url 'blog:post_comment' post.slug %}" method="post" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="flash flash--error">{{ form.non_field_errors|first }}</div>{% endif %}
+  <div class="form-row">
+    <div>
+      <label for="{{ form.name.id_for_label }}">Name</label>
+      {{ form.name }}
+      {{ form.name.errors }}
+    </div>
+    <div>
+      <label for="{{ form.email.id_for_label }}">Email (not published)</label>
+      {{ form.email }}
+      {{ form.email.errors }}
+    </div>
+  </div>
+  <div>
+    <label for="{{ form.body.id_for_label }}">Comment</label>
+    {{ form.body }}
+    {{ form.body.errors }}
+  </div>
+  {{ form.website }}
+  <button type="submit" class="btn btn-primary">Post comment</button>
+  <p class="small muted">Be kind. Comments are moderated and spam is removed.</p>
+</form>

@@ -1,0 +1,45 @@
+{% load static %}
+<dialog class="share-modal" id="shareModal" aria-labelledby="shareModalTitle"
+        data-card-url="{% url 'blog:social_card' post.slug 'facebook' %}"
+        data-go-url="{% url 'blog:share_go' post.slug 'facebook' %}"
+        data-save-url="{% url 'blog:share_save' post.slug %}"
+        data-webhook-url="{% url 'blog:share_webhook' post.slug %}"
+        data-can-save="{% if user.is_staff %}1{% else %}0{% endif %}">
+  <div class="share-modal__inner">
+    <header class="share-modal__head">
+      <div>
+        <h2 id="shareModalTitle">Share this article</h2>
+        <p>Adapt the text and image for each network before you post.</p>
+      </div>
+      <button type="button" class="share-modal__close" data-share-close aria-label="Close share dialog">×</button>
+    </header>
+
+    <div class="share-modal__platforms" role="tablist" aria-label="Choose a network" id="sharePlatforms"></div>
+
+    <div class="share-modal__body">
+      <label class="share-field">
+        <span>Text <small id="shareCounter">0</small></span>
+        <textarea id="shareText" rows="6" maxlength="4000" spellcheck="true"></textarea>
+      </label>
+      <label class="share-field">
+        <span>Hashtags <small>optional</small></span>
+        <input id="shareHashtags" type="text" maxlength="300" placeholder="#PDF #productivity">
+      </label>
+
+      <div class="share-preview" id="sharePreview">
+        <img id="shareImage" alt="Share card preview" loading="lazy" width="600" height="315">
+        <div class="share-preview__meta">
+          <strong id="sharePreviewTitle">idownloadpdf.com</strong>
+          <span id="sharePreviewHint">Card image generated for this network.</span>
+        </div>
+      </div>
+    </div>
+
+    <footer class="share-modal__foot">
+      <button type="button" class="btn btn-ghost" id="shareCopy">Copy text</button>
+      <button type="button" class="btn btn-ghost" id="shareNative">Use device share…</button>
+      <button type="button" class="btn btn-primary" id="shareOpen">Open share dialog</button>
+      <a class="share-modal__advanced" href="{{ share_page_url }}">More options</a>
+    </footer>
+  </div>
+</dialog>

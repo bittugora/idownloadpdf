@@ -1,0 +1,2 @@
+# Windows uses the same Python dependencies as Linux and macOS.
+-r requirements.txt

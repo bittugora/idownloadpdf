@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load static %}
+{% load blog_tags %}
+
+{% block title %}PDF guides & tutorials — OpenLovePDF{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <header class="page-head">
+    <p class="eyebrow">OpenLovePDF blog</p>
+    <h1>{% if tag %}Articles tagged “{{ tag.name }}”{% else %}PDF guides, privacy & productivity{% endif %}</h1>
+    <p class="page-deck">
+      Practical, tested advice about PDFs, document conversion and keeping your files
+      private — written by the people who build the tools.
+    </p>
+  </header>
+
+  {% if popular_tags %}
+    <nav class="chip-row" aria-label="Tags">
+      <a class="chip {% if not tag %}chip--active{% endif %}" href="{% url 'blog:post_list' %}">All</a>
+      {% for item in popular_tags %}
+        <a class="chip {% if tag and tag.slug == item.slug %}chip--active{% endif %}"
+           href="{% url 'blog:post_list_by_tag' item.slug %}">#{{ item.name }}</a>
+      {% endfor %}
+    </nav>
+  {% endif %}
+
+  {% if posts %}
+    <div class="post-grid">
+      {% for article in posts %}
+        <article class="post-card">
+          <a class="post-card__media" href="{{ article.get_absolute_url }}" tabindex="-1" aria-hidden="true">
+            {% if article.image %}
+              <img src="{{ article.image.url }}" alt="" width="640" height="360" loading="lazy" decoding="async">
+            {% else %}
+              <span class="post-card__placeholder">{{ article.category.name|default:"Guide" }}</span>
+            {% endif %}
+          </a>
+          <div class="post-card__body">
+            <span class="post-card__kicker">{{ article.category.name|default:"Guide" }}</span>
+            <h2 class="post-card__title"><a href="{{ article.get_absolute_url }}">{{ article.title }}</a></h2>
+            <p class="post-card__intro">{{ article.intro|truncatechars:150 }}</p>
+            <div class="post-card__meta">
+              <time datetime="{{ article.publish|date:'c' }}">{{ article.publish|date:"M j, Y" }}</time>
+              <span aria-hidden="true">·</span>
+              <span>{{ article.body|reading_time }} min read</span>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    {% include "pagination.html" with page=page_obj %}
+  {% else %}
+    <div class="empty-state">
+      <h2>No articles yet</h2>
+      <p>New guides are on the way. Meanwhile, try a tool:</p>
+      <a class="btn btn-primary" href="{% url 'core:tools_index' %}">Browse all tools</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

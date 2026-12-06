@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Terms & Conditions — OpenLovePDF{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="article-main">
+    <header class="page-head" style="text-align:left">
+      <p class="eyebrow">Legal</p>
+      <h1>Terms &amp; Conditions</h1>
+      <p class="page-deck">Last updated: {% now "F j, Y" %}. By using OpenLovePDF you agree to these terms.</p>
+    </header>
+
+    <div class="article-body">
+      <h2>1. The service</h2>
+      <p>
+        OpenLovePDF provides online document conversion and manipulation tools.
+        You need an internet connection and a supported browser. We may add,
+        change or retire tools over time.
+      </p>
+
+      <h2>2. Accounts</h2>
+      <p>
+        You are responsible for keeping your credentials safe and for activity on
+        your account. Provide accurate information. You must be at least 13 years
+        old (or the digital age of consent where you live).
+      </p>
+
+      <h2>3. Pricing, plans and ads</h2>
+      <ul>
+        <li>Every conversion is funded either by a monthly subscription with a daily tool-use allowance, or by one sponsored ad per conversion.</li>
+        <li>Plans are billed monthly in advance, except the 3-month pass which is a single payment covering three months. Prices are in US dollars and exclude applicable taxes.</li>
+        <li>Daily tool-use allowances reset at 00:00 UTC and do not roll over.</li>
+        <li>You may cancel at any time; access continues until the end of the paid period. We do not refund partial periods except where required by law.</li>
+        <li>We may change prices with reasonable notice; changes apply to your next billing period.</li>
+        <li>Abusing the ad path (automation, click fraud, forged tokens) is a breach of these terms and may result in suspension.</li>
+      </ul>
+
+      <h2>4. Acceptable use</h2>
+      <p>You agree not to:</p>
+      <ul>
+        <li>upload content you do not have the right to process, or content that is illegal, malicious or infringing;</li>
+        <li>attempt to bypass quotas, payments, rate limits or security controls;</li>
+        <li>attack, scan, overload or reverse-engineer the service, or interfere with other users;</li>
+        <li>use the service to build a competing bulk-conversion product without a written agreement;</li>
+        <li>upload malware, executable code or files designed to exploit conversion engines.</li>
+      </ul>
+      <p>We may suspend or terminate access for violations, with notice where practical.</p>
+
+      <h2>5. Your content</h2>
+      <p>
+        You retain all rights to your documents. You grant us a limited licence to
+        process them solely to provide the requested conversion, and to delete
+        them afterwards. We claim no ownership and use no uploaded content to
+        train models.
+      </p>
+
+      <h2>6. Intellectual property</h2>
+      <p>
+        The OpenLovePDF name, logo, interface and code are protected by
+        intellectual-property law. Third-party trademarks mentioned on the site
+        belong to their owners. You may not copy or redistribute the service
+        without permission.
+      </p>
+
+      <h2>7. Availability and warranties</h2>
+      <p>
+        The service is provided “as is” and “as available”. Conversion fidelity
+        depends on the source document; complex layouts, unusual fonts, encrypted
+        files or scanned images may convert imperfectly. To the maximum extent
+        permitted by law we disclaim implied warranties of merchantability,
+        fitness for a particular purpose and non-infringement.
+      </p>
+
+      <h2>8. Limitation of liability</h2>
+      <p>
+        To the maximum extent permitted by law, OpenLovePDF is not liable for
+        indirect, incidental, special or consequential damages, or for lost data,
+        profits or business interruption. Our total liability for any claim is
+        limited to the amount you paid us in the three months before the claim.
+        Nothing limits liability that cannot be limited by law.
+      </p>
+
+      <h2>9. Indemnity</h2>
+      <p>
+        You agree to indemnify OpenLovePDF against claims arising from content you
+        upload or your breach of these terms.
+      </p>
+
+      <h2>10. Termination</h2>
+      <p>
+        You may stop using the service at any time. We may suspend access for
+        breaches, legal requirements or extended non-payment.
+      </p>
+
+      <h2>11. Governing law and changes</h2>
+      <p>
+        These terms are governed by the laws applicable at our place of business,
+        without regard to conflict-of-law rules. We may update the terms; material
+        changes will be announced on this page. Continued use after a change means
+        acceptance.
+      </p>
+
+      <h2>12. Contact</h2>
+      <p><a href="mailto:{{ SUPPORT_EMAIL }}">{{ SUPPORT_EMAIL }}</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

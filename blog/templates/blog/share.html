@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ page_title }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, follow">{% endblock %}
+
+{% block extraheads %}
+  {{ share_data_json|json_script:"share-data" }}
+  {{ platform_specs_json|json_script:"share-platforms-json" }}
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="share-page">
+    <header class="share-page__head">
+      <h1>Share “{{ post.title }}”</h1>
+      <p class="muted">
+        Pick a network, edit the copy, download or regenerate its card image, then
+        open the share dialog. Nothing is posted automatically.
+      </p>
+    </header>
+
+    <div class="share-workspace" data-share-workspace
+       data-card-url="{% url 'blog:social_card' post.slug 'facebook' %}"
+       data-go-url="{% url 'blog:share_go' post.slug 'facebook' %}"
+       data-save-url="{% url 'blog:share_save' post.slug %}"
+       data-webhook-url="{% url 'blog:share_webhook' post.slug %}"
+       data-can-save="{% if can_save %}1{% else %}0{% endif %}">
+      <aside class="share-platform-list" role="tablist" aria-label="Networks">
+        {% for key, platform in platforms.items %}
+          <button type="button" class="share-platform" data-platform="{{ key }}"
+                  style="--platform-color: {{ platform.color }}"
+                  role="tab" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">
+            <span class="share-platform__dot"></span>
+            <span>{{ platform.label }}</span>
+            <small>{{ platform.char_limit }} chars · {{ platform.image_size.0 }}×{{ platform.image_size.1 }}</small>
+          </button>
+        {% endfor %}
+      </aside>
+
+      <section class="share-editor" aria-live="polite">
+        <div class="share-editor__top">
+          <h2 id="shareEditorTitle">Facebook</h2>
+          <p class="muted" id="shareEditorTip"></p>
+        </div>
+
+        <form id="shareEditorForm" method="post" action="" enctype="multipart/form-data">
+          {% csrf_token %}
+          <input type="hidden" name="platform" id="sharePlatformInput" value="facebook">
+          <label class="share-field">
+            <span>Headline</span>
+            <input type="text" name="headline" id="shareHeadline" maxlength="200">
+          </label>
+          <label class="share-field">
+            <span>Post text <small id="shareLimit">0 / 0</small></span>
+            <textarea name="body" id="shareBody" rows="9"></textarea>
+          </label>
+          <label class="share-field">
+            <span>Hashtags</span>
+            <input type="text" name="hashtags" id="shareHashtags" maxlength="300">
+          </label>
+
+          <div class="share-image-editor">
+            <img id="shareCardImage" alt="Generated share card" width="600" height="315">
+            <div>
+              <p class="muted" id="shareImageMeta">Auto-generated from the article title.</p>
+              <div class="share-image-editor__actions">
+                <button type="button" class="btn btn-ghost" id="shareRegenerate">Regenerate card</button>
+                {% if can_save %}
+                  <label class="btn btn-ghost">
+                    Upload custom image
+                    <input type="file" name="image" id="shareImageUpload" accept="image/png,image/jpeg,image/webp" hidden>
+                  </label>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+
+          <div class="share-preview">
+            <div class="share-preview__card">
+              <span class="share-preview__brand">OpenLovePDF</span>
+              <strong id="sharePreviewTitle">Article title</strong>
+              <span id="sharePreviewUrl">idownloadpdf.com</span>
+            </div>
+          </div>
+
+          <div class="share-actions">
+            <button type="button" class="btn btn-primary" id="shareSend">Open share dialog</button>
+            <button type="button" class="btn btn-ghost" id="shareCopyText">Copy text</button>
+            {% if can_save %}
+              <button type="button" class="btn btn-ghost" id="shareSaveCopy">Save copy for this network</button>
+              <button type="button" class="btn btn-ghost" id="shareWebhook">Send to automation</button>
+            {% endif %}
+          </div>
+          <p class="muted share-status" id="shareStatus" role="status"></p>
+        </form>
+      </section>
+    </div>
+  </div>
+</div>
+<script src="{% static 'js/share.js' %}" defer></script>
+{% endblock %}

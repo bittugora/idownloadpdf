@@ -1,0 +1,255 @@
+/* ==========================================================================
+   OpenLovePDF — pricing, paywall, account and authentication
+   ========================================================================== */
+
+/* ----------------------------------------------------------------- pricing */
+.pricing-hero { text-align: center; max-width: 760px; margin: 0 auto 2.5rem; }
+.pricing-hero h1 { font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 800; }
+.pricing-hero p { color: var(--text-secondary); font-size: 1.05rem; line-height: 1.65; }
+
+.billing-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem;
+  margin: 1.25rem auto 0;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  border: 1px solid var(--border-color);
+}
+.billing-toggle button {
+  border: none;
+  background: transparent;
+  padding: 0.48rem 1rem;
+  border-radius: 999px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+.billing-toggle button[aria-pressed="true"] { background: var(--surface-raised); color: var(--text-primary); box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.4); }
+.billing-toggle small { font-size: 0.72rem; color: #059669; font-weight: 700; margin-left: 0.3rem; }
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+}
+.plan-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.4rem 1.3rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  background: var(--surface-raised);
+  transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.plan-card:hover { transform: translateY(-3px); box-shadow: 0 26px 50px -34px rgba(15, 23, 42, 0.55); }
+.plan-card--featured {
+  border-color: var(--primary-color);
+  box-shadow: 0 24px 50px -30px rgba(244, 63, 94, 0.55);
+}
+.plan-card__flag {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--gradient-primary);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.plan-card__name { font-family: var(--font-heading); font-weight: 700; font-size: 1.05rem; margin: 0 0 0.15rem; }
+.plan-card__tagline { font-size: 0.8rem; color: var(--text-tertiary); min-height: 2.4em; margin: 0 0 0.75rem; }
+.plan-card__price { display: flex; align-items: baseline; gap: 0.3rem; }
+.plan-card__amount { font-family: var(--font-heading); font-size: 2.35rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+.plan-card__period { font-size: 0.82rem; color: var(--text-tertiary); }
+.plan-card__rate {
+  display: inline-block;
+  margin: 0.5rem 0 0.9rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #059669;
+  background: rgba(16, 185, 129, 0.1);
+  border-radius: 999px;
+  padding: 0.22rem 0.6rem;
+}
+.plan-card__features { list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.45rem; }
+.plan-card__features li { position: relative; padding-left: 1.35rem; font-size: 0.85rem; color: var(--text-secondary); line-height: 1.4; }
+.plan-card__features li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.32em;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.16);
+  box-shadow: inset 0 0 0 2px #10b981;
+}
+.plan-card .btn { margin-top: auto; }
+.plan-card__fine { font-size: 0.72rem; color: var(--text-tertiary); text-align: center; margin: 0.6rem 0 0; }
+
+.pricing-note {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+.pricing-note__card { padding: 1.1rem 1.2rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); background: var(--surface-muted); }
+.pricing-note__card h3 { font-size: 0.95rem; margin: 0 0 0.35rem; }
+.pricing-note__card p { margin: 0; font-size: 0.84rem; color: var(--text-secondary); line-height: 1.5; }
+
+/* ------------------------------------------------------------ paywall modal */
+.paywall-modal { position: fixed; inset: 0; z-index: 1200; display: grid; place-items: center; padding: 1rem; }
+.paywall-modal[hidden] { display: none; }
+.paywall-modal__backdrop { position: absolute; inset: 0; background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(4px); }
+.paywall-modal__card {
+  position: relative;
+  z-index: 1;
+  width: min(720px, 100%);
+  max-height: min(90vh, 760px);
+  overflow-y: auto;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: 1.6rem;
+  box-shadow: 0 50px 100px -40px rgba(15, 23, 42, 0.7);
+}
+.paywall-modal__close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  border: none;
+  background: var(--surface-muted);
+  color: var(--text-primary);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+.paywall-modal__eyebrow {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-rose-dark);
+}
+[data-theme="dark"] .paywall-modal__eyebrow { color: var(--brand-rose-soft); }
+.paywall-modal__head h2 { font-size: 1.55rem; font-weight: 800; margin: 0.35rem 0 0.5rem; }
+.paywall-modal__head p { color: var(--text-secondary); font-size: 0.92rem; line-height: 1.55; margin: 0; }
+.paywall-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin: 1.25rem 0; }
+.paywall-option {
+  position: relative;
+  padding: 1.15rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  background: var(--surface-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.paywall-option--plan { border-color: color-mix(in srgb, var(--primary-color) 40%, var(--border-color)); background: var(--gradient-subtle); }
+.paywall-option__badge {
+  align-self: flex-start;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+.paywall-option h3 { font-size: 1.05rem; margin: 0; }
+.paywall-option p { font-size: 0.85rem; color: var(--text-secondary); margin: 0; line-height: 1.45; }
+.paywall-option__meta { font-size: 0.75rem !important; color: var(--text-tertiary) !important; }
+.paywall-ad-stage { margin: 0.25rem 0 1rem; }
+.paywall-ad-stage__frame {
+  min-height: 200px;
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--border-color);
+  background: var(--bg-secondary);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  text-align: center;
+}
+.paywall-ad-stage__count { text-align: center; font-size: 0.82rem; color: var(--text-tertiary); margin: 0.6rem 0 0; font-variant-numeric: tabular-nums; }
+.house-ad { max-width: 420px; }
+.house-ad__eyebrow { font-size: 0.65rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-tertiary); margin: 0 0 0.35rem; }
+.house-ad h4 { font-size: 1.1rem; margin: 0 0 0.35rem; }
+.house-ad p { font-size: 0.85rem; color: var(--text-secondary); margin: 0 0 0.75rem; }
+.paywall-modal__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-color);
+}
+.paywall-modal__foot a { color: var(--text-tertiary); }
+body.modal-open { overflow: hidden; }
+
+/* ------------------------------------------------------------------ account */
+.account-shell { max-width: 980px; margin: 0 auto; }
+.account-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.account-card { padding: 1.35rem; border-radius: var(--radius-lg); border: 1px solid var(--border-color); background: var(--surface-raised); }
+.account-card h2 { font-size: 1.1rem; margin: 0 0 0.75rem; }
+.account-card h3 { font-size: 0.95rem; margin: 0 0 0.35rem; }
+.account-plan { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.account-plan__name { font-family: var(--font-heading); font-size: 1.3rem; font-weight: 800; }
+.account-stat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin: 1rem 0; }
+.account-stat__item { padding: 0.8rem; border-radius: var(--radius-md); background: var(--surface-muted); text-align: center; }
+.account-stat__value { font-family: var(--font-heading); font-size: 1.45rem; font-weight: 800; display: block; line-height: 1.1; }
+.account-stat__label { font-size: 0.72rem; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.06em; }
+.usage-bar { height: 10px; border-radius: 999px; background: var(--surface-muted); overflow: hidden; margin: 0.5rem 0; }
+.usage-bar__fill { height: 100%; border-radius: 999px; background: var(--gradient-primary); transition: width 0.4s ease; }
+.account-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+.payment-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+.payment-table th, .payment-table td { padding: 0.5rem 0.4rem; border-bottom: 1px solid var(--border-color); text-align: left; }
+.payment-table th { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-tertiary); }
+
+/* --------------------------------------------------------------------- auth */
+.auth-shell { max-width: 440px; margin: 2rem auto; }
+.auth-card { padding: 1.75rem; border-radius: var(--radius-xl); border: 1px solid var(--border-color); background: var(--surface-raised); box-shadow: 0 24px 60px -40px rgba(15, 23, 42, 0.5); }
+.auth-card h1 { font-size: 1.6rem; font-weight: 800; margin: 0 0 0.35rem; }
+.auth-card .auth-lede { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.25rem; }
+.auth-form { display: grid; gap: 0.85rem; }
+.auth-form label { font-size: 0.82rem; font-weight: 600; display: block; margin-bottom: 0.28rem; }
+.auth-form input { width: 100%; padding: 0.7rem 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary); }
+.auth-form input:focus { outline: 3px solid rgba(244, 63, 94, 0.18); border-color: var(--primary-light); }
+.auth-form .helptext, .auth-form .errorlist { font-size: 0.78rem; color: var(--text-tertiary); margin: 0.25rem 0 0; padding: 0; list-style: none; }
+.auth-form .errorlist { color: #dc2626; }
+.auth-alt { margin-top: 1.1rem; font-size: 0.85rem; color: var(--text-secondary); text-align: center; }
+.auth-benefits { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; gap: 0.4rem; }
+.auth-benefits li { font-size: 0.82rem; color: var(--text-secondary); padding-left: 1.3rem; position: relative; }
+.auth-benefits li::before { content: "✓"; position: absolute; left: 0; color: #10b981; font-weight: 800; }
+
+/* -------------------------------------------------------------- checkout */
+.checkout-shell { max-width: 620px; margin: 2rem auto; }
+.checkout-card { padding: 1.75rem; border-radius: var(--radius-xl); border: 1px solid var(--border-color); background: var(--surface-raised); text-align: center; }
+.checkout-card h1 { font-size: 1.5rem; font-weight: 800; }
+.checkout-card .checkout-price { font-size: 2.2rem; font-weight: 800; font-family: var(--font-heading); }
+.checkout-pending { padding: 1rem; border-radius: var(--radius-md); background: var(--surface-muted); text-align: left; font-size: 0.88rem; line-height: 1.55; }
+
+@media (max-width: 767.98px) {
+  .paywall-options { grid-template-columns: 1fr; }
+  .paywall-modal__card { padding: 1.2rem; border-radius: var(--radius-lg); }
+  .account-grid { grid-template-columns: 1fr; }
+  .account-stat { grid-template-columns: 1fr 1fr 1fr; }
+  .share-field textarea { font-size: 16px; }
+}
+
+/* The unlock window is intentionally not dismissible; keep legacy cached
+   close buttons out of the way even before the current JS runs. */
+.paywall-modal__close,
+[data-paywall-close] {
+  display: none !important;
+}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Subscription status — OpenLovePDF{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="checkout-shell">
+    <div class="checkout-card">
+      {% if entitlement.plan_code %}
+        <p class="eyebrow">You're in</p>
+        <h1>Subscription active</h1>
+        <p class="checkout-price">{{ entitlement.plan_name }}</p>
+        <p class="muted">
+          You have <strong>{{ entitlement.remaining_today }}</strong> of
+          {{ entitlement.daily_limit }} tool uses left today.
+          {% if entitlement.period_end %}Active until {{ entitlement.period_end|slice:":10" }}.{% endif %}
+        </p>
+        <div class="mt-4 d-flex gap-2 justify-content-center flex-wrap">
+          <a class="btn btn-primary" href="{% url 'core:tools_index' %}">Start converting</a>
+          <a class="btn btn-ghost" href="{% url 'monetization:account' %}">View account</a>
+        </div>
+      {% else %}
+        <p class="eyebrow">Processing</p>
+        <h1>Activating your plan…</h1>
+        <p class="muted">
+          Your payment was received and the subscription is being activated by the
+          payment provider. This usually takes a few seconds.
+        </p>
+        <p class="small muted">
+          If it does not appear within a minute, refresh this page. Payments are
+          confirmed by a verified webhook — never by the browser.
+        </p>
+        <div class="mt-4 d-flex gap-2 justify-content-center flex-wrap">
+          <button type="button" class="btn btn-primary" onclick="window.location.reload()">Refresh status</button>
+          <a class="btn btn-ghost" href="{% url 'monetization:account' %}">Go to account</a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base2.html' %}
+{% load i18n %}
+{% load static %}
+{% load blog_tags %}
+
+{% block title%} {% trans 'PDF' %} {% trans 'To' %} {% trans 'JSON' %} {% endblock %}
+
+{% block extraheads %}
+    <link rel="canonical" href="https://idownloadpdfconverteronlne.com/tools/pdf-to-json" />
+{% endblock %}
+
+{% block content %}
+  <div class="container-fluid poppins-regular text-center bg-body-secondary pt-5" >
+    <h1 class="roboto-bold"> {% trans 'PDF' %} {% trans 'To' %} {% trans 'JSON' %} </h1>
+    <hr><br>
+    <h2 class="roboto-bold"> {% trans 'pdf2json_subtitle' %}</h2>
+
+    <form action="/tools/pdf-to-json/" method="post" enctype="multipart/form-data" class="form-control align-items-center p-3 mt-3">
+        {% csrf_token %}
+        <input type="file" name="pdf_file" accept=".pdf" class="form-control btn btn-primary btn-md"><br><br>
+        <button type="submit" class="btn btn-danger btn-lg">{% trans 'Convert' %} -> {% trans 'JSON' %}</button>
+    </form>
+  </div>
+
+{% endblock %}  

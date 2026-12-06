@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% load humanize %}
+
+{% block title %}Your account — OpenLovePDF{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="account-shell">
+    <header class="page-head" style="text-align:left;margin-bottom:1.5rem">
+      <p class="eyebrow">Account</p>
+      <h1 style="font-size:clamp(1.6rem,3vw,2.4rem)">Hi {{ user.get_short_name|default:user.username }}</h1>
+      <p class="page-deck">Your plan, daily usage and receipts in one place.</p>
+    </header>
+
+    <div class="account-grid">
+      <section class="account-card" aria-labelledby="plan-heading">
+        <h2 id="plan-heading">Plan &amp; usage</h2>
+        {% if subscription and subscription.plan.daily_file_limit %}
+          <div class="account-plan">
+            <div>
+              <span class="account-plan__name">{{ subscription.plan.name }}</span>
+              <p class="muted small mb-0">
+                {{ subscription.plan.price_display }}{% if subscription.plan.billing_months == 3 %} one-time / 3 months{% else %}/month{% endif %}
+                · {{ subscription.plan.daily_file_limit }} tool uses/day ·
+                {% if subscription.current_period_end %}
+                  {% if subscription.cancel_at_period_end %}ends{% else %}renews{% endif %}
+                  {{ subscription.current_period_end|date:"M j, Y" }}
+                {% else %}
+                  no expiry
+                {% endif %}
+              </p>
+            </div>
+            <span class="chip chip--active">{{ subscription.get_status_display }}</span>
+          </div>
+
+          <div class="account-stat">
+            <div class="account-stat__item">
+              <span class="account-stat__value">{{ usage.files_used }}</span>
+              <span class="account-stat__label">Uses today</span>
+            </div>
+            <div class="account-stat__item">
+              <span class="account-stat__value">{{ entitlement.remaining_today }}</span>
+              <span class="account-stat__label">Left today</span>
+            </div>
+            <div class="account-stat__item">
+              <span class="account-stat__value">{{ usage.ad_credits }}</span>
+              <span class="account-stat__label">Ad unlocks</span>
+            </div>
+          </div>
+          <div class="usage-bar" role="img"
+               aria-label="{{ entitlement.remaining_today }} of {{ entitlement.daily_limit }} uses left today">
+            <div class="usage-bar__fill"
+                 style="width: {% widthratio entitlement.used_today entitlement.daily_limit 100 %}%"></div>
+          </div>
+          <p class="small muted">{{ entitlement.used_today }} of {{ entitlement.daily_limit }} daily tool uses used. One conversion counts once, however many files it contains. Resets at midnight UTC.</p>
+
+          <div class="account-actions">
+            {% if subscription.provider == 'stripe' %}
+              <a class="btn btn-ghost btn-sm" href="{% url 'monetization:billing_portal' %}">Manage billing</a>
+            {% endif %}
+            <a class="btn btn-primary btn-sm" href="{% url 'monetization:pricing' %}">Change plan</a>
+            <form method="post" action="{% url 'monetization:cancel_subscription' %}"
+                  onsubmit="return confirm('Cancel at the end of the current period?');">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-ghost btn-sm">Cancel plan</button>
+            </form>
+          </div>
+        {% elif subscription %}
+          <div class="account-plan">
+            <div>
+              <span class="account-plan__name">{{ subscription.plan.name }}</span>
+              <p class="muted small mb-0">Ad-supported access · one ad unlocks one full conversion</p>
+            </div>
+            <span class="chip">{{ subscription.get_status_display }}</span>
+          </div>
+          <div class="account-stat">
+            <div class="account-stat__item">
+              <span class="account-stat__value">{{ usage.files_used }}</span>
+              <span class="account-stat__label">Uses today</span>
+            </div>
+            <div class="account-stat__item">
+              <span class="account-stat__value">{{ usage.ad_credits }}</span>
+              <span class="account-stat__label">Ad unlocks</span>
+            </div>
+            <div class="account-stat__item">
+              <span class="account-stat__value">{{ usage.ads_watched }}</span>
+              <span class="account-stat__label">Ads watched</span>
+            </div>
+          </div>
+          <p class="small muted">
+            Every conversion is unlocked by one short ad, no matter how many files you add.
+            Upgrade to skip ads and get included daily uses.
+          </p>
+          <div class="account-actions">
+            <a class="btn btn-primary btn-sm" href="{% url 'monetization:pricing' %}">See plans</a>
+            <a class="btn btn-ghost btn-sm" href="{% url 'core:tools_index' %}">Start a conversion</a>
+          </div>
+        {% else %}
+          <p class="muted">
+            You are on the ad-supported path: one short ad unlocks one full conversion.
+            Plans start at <strong>$0.25/month for 25 tool uses per day</strong>.
+          </p>
+          <div class="account-stat">
+            <div class="account-stat__item">
+              <span class="account-stat__value">{{ usage.files_used }}</span>
+              <span class="account-stat__label">Uses today</span>
+            </div>
+            <div class="account-stat__item">
+              <span class="account-stat__value">{{ usage.ad_credits }}</span>
+              <span class="account-stat__label">Ad unlocks</span>
+            </div>
+            <div class="account-stat__item">
+              <span class="account-stat__value">{{ usage.ads_watched }}</span>
+              <span class="account-stat__label">Ads watched</span>
+            </div>
+          </div>
+          <div class="account-actions">
+            <a class="btn btn-primary btn-sm" href="{% url 'monetization:pricing' %}">See plans</a>
+            <a class="btn btn-ghost btn-sm" href="{% url 'core:tools_index' %}">Start a conversion</a>
+          </div>
+        {% endif %}
+      </section>
+
+      <aside class="account-card">
+        <h2>Receipts</h2>
+        {% if payments %}
+          <table class="payment-table">
+            <thead><tr><th>Date</th><th>Plan</th><th>Amount</th><th>Status</th></tr></thead>
+            <tbody>
+              {% for payment in payments %}
+                <tr>
+                  <td>{{ payment.created_at|date:"M j, Y" }}</td>
+                  <td>{{ payment.plan.name }}</td>
+                  <td>{{ payment.amount_display }}</td>
+                  <td>{{ payment.get_status_display }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% else %}
+          <p class="muted small">No payments yet.</p>
+        {% endif %}
+
+        <h2 class="mt-4">This month</h2>
+        <p class="muted small">{{ month_conversions }} tool use{{ month_conversions|pluralize }} processed on your account.</p>
+
+        <h2 class="mt-4">Need help?</h2>
+        <p class="muted small">Email <a href="mailto:{{ SUPPORT_EMAIL }}">{{ SUPPORT_EMAIL }}</a>. Include the tool name and approximate time.</p>
+      </aside>
+    </div>
+  </div>
+</div>
+{% endblock %}

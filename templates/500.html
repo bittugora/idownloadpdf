@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Something went wrong — OpenLovePDF{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="empty-state" style="margin-top:2rem">
+    <p class="eyebrow">500</p>
+    <h1 style="font-weight:800">A tool hit an unexpected error</h1>
+    <p class="muted">The error was logged and your file was not kept. Please try again; if it keeps failing, email us with the tool name and time.</p>
+    <div class="d-flex gap-2 justify-content-center flex-wrap mt-3">
+      <a class="btn btn-primary" href="{% url 'core:home' %}">Go home</a>
+      <a class="btn btn-ghost" href="{% url 'core:contact_us' %}">Report it</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
