@@ -1,0 +1,19 @@
+[Unit]
+Description=iDownloadPDF Celery beat (OpenLiteSpeed layout)
+After=network.target redis-server.service idownloadpdf-celery.service
+
+[Service]
+Type=simple
+User=nobody
+Group=nogroup
+WorkingDirectory=/usr/local/lsws/idownloadpdf.com/app
+Environment=DJANGO_SETTINGS_MODULE=idownloadpdf.production
+Environment=HOME=/usr/local/lsws/idownloadpdf.com/home
+ExecStart=/usr/local/lsws/idownloadpdf.com/venv/bin/celery -A celer beat --loglevel=INFO --scheduler django_celery_beat.schedulers:DatabaseScheduler --schedule /usr/local/lsws/idownloadpdf.com/home/celerybeat-schedule
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
