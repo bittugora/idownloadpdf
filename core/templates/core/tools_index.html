@@ -1,27 +1,42 @@
 {% extends "base.html" %}
 
-{% block title %}All PDF tools — OpenLovePDF{% endblock %}
+{% block title %}All Tools ({{ tool_count }}+ Classic PDF &amp; Office Converters) — iDownloadPDF{% endblock %}
 
 {% block content %}
 <div class="container py-5">
-  <header class="page-head">
-    <p class="eyebrow">{{ tool_count }} tools, one place</p>
-    <h1>All OpenLovePDF tools</h1>
+  <header class="page-head" data-reveal="up">
+    <span class="eyebrow">All Tools · {{ tool_count }} Classic Converters</span>
+    <h1>Every PDF &amp; Office tool in one directory.</h1>
     <p class="page-deck">
-      Find any converter or PDF utility in seconds. Every tool runs on the same
-      privacy-first pipeline: validated upload, isolated processing, automatic
-      deletion.
+      All already-built iDownloadPDF tools are preserved right here — merge, split, repair,
+      sanitize, Office converters, edit, protect and Markdown for AI. Looking for our zero-upload
+      browser utilities? Jump to <a href="{% url 'studio:compress' %}">Exact-KB Compress</a>,
+      <a href="{% url 'studio:redact' %}">KYC Redactor</a> or <a href="{% url 'studio:generators' %}">Generators</a>.
     </p>
   </header>
 
-  <nav class="chip-row" aria-label="Jump to a category">
+  <div class="tools-search-wrap" data-reveal="up" data-reveal-delay="80">
+    <svg class="tools-search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+      <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+    </svg>
+    <input type="search" class="tools-search-input" id="allToolsSearch"
+           placeholder="Search {{ tool_count }} tools (e.g. merge, split, word, excel, markdown, protect)..."
+           aria-label="Filter all tools">
+  </div>
+
+  <nav class="chip-row justify-content-center" aria-label="Jump to a category" data-reveal="up" data-reveal-delay="120">
     {% for slug, label, description, items in tool_groups %}
       <a class="chip" href="#{{ slug }}">{{ label }} ({{ items|length }})</a>
     {% endfor %}
   </nav>
 
+  <div class="empty-state my-4" id="allToolsEmpty" hidden>
+    <h3>No matching tool found</h3>
+    <p class="text-secondary mb-0">Try another keyword like <strong>merge</strong>, <strong>word</strong>, <strong>jpg</strong>, or <strong>markdown</strong>.</p>
+  </div>
+
   {% for slug, label, description, items in tool_groups %}
-    <section class="category-block" id="{{ slug }}" aria-labelledby="{{ slug }}-heading">
+    <section class="category-block" id="{{ slug }}" data-tool-category="{{ slug }}" aria-labelledby="{{ slug }}-heading" data-reveal="up">
       <h2 id="{{ slug }}-heading">{{ label }}</h2>
       <p class="category-block__desc">{{ description }}</p>
       <div class="tool-grid">
@@ -33,7 +48,7 @@
             </div>
             <p class="tool-tile__name">{{ tool.label }}</p>
             <p class="tool-tile__desc">{{ tool.description }}</p>
-            <span class="tool-tile__cta">Open →</span>
+            <span class="tool-tile__cta">Open tool →</span>
           </a>
         {% endfor %}
       </div>

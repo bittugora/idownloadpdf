@@ -7,8 +7,9 @@
     <div class="container-xxl nav-inner">
       <a class="brand" href="{% url 'core:home' %}" aria-label="{{ BRAND_NAME }} home">
         <img class="brand__mark" src="{% static 'img/brand/idownloadpdf-icon.svg' %}"
-             alt="" width="40" height="40" decoding="async">
-        <span class="brand__word">OpenLove<span class="brand__accent">PDF</span></span>
+             alt="" width="38" height="38" decoding="async">
+        <span class="brand__word">iDownload<span class="brand__accent">PDF</span></span>
+        <span class="brand__pill">Studio</span>
       </a>
 
       <button class="navbar-toggler nav-toggle" type="button" data-bs-toggle="collapse"
@@ -21,12 +22,43 @@
 
       <div class="collapse navbar-collapse" id="primaryNav">
         <ul class="navbar-nav nav-links">
-          <li class="nav-item dropdown nav-mega">
-            <a class="nav-link dropdown-toggle" href="{% url 'core:tools_index' %}"
-               id="toolsMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-              Tools
+          <li class="nav-item">
+            <a class="nav-link {% if active_nav == 'compress' %}active{% endif %}" href="{% url 'studio:compress' %}">
+              Compress KB
             </a>
-            <div class="dropdown-menu mega-menu" aria-labelledby="toolsMenu">
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if active_nav == 'redact' %}active{% endif %}" href="{% url 'studio:redact' %}">
+              KYC Redactor
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if active_nav == 'generators' %}active{% endif %}" href="{% url 'studio:generators' %}">
+              Generators
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if active_nav == 'bills' %}active{% endif %}" href="{% url 'studio:bills' %}">
+              Bill Studio
+            </a>
+          </li>
+
+          <!-- Single "All Tools" tab keeping every already-built tool as-is -->
+          <li class="nav-item dropdown nav-mega">
+            <a class="nav-link dropdown-toggle nav-link--all-tools {% if active_nav == 'all_tools' %}active{% endif %}"
+               href="{% url 'core:tools_index' %}"
+               id="allToolsMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              All Tools
+              <span class="nav-link__tag">60+</span>
+            </a>
+            <div class="dropdown-menu mega-menu" aria-labelledby="allToolsMenu">
+              <div class="mega-menu__head">
+                <div>
+                  <strong>Classic PDF &amp; Converter Suite</strong>
+                  <span class="muted small ms-2">Every already-built PDF, Office, Security &amp; Markdown tool</span>
+                </div>
+                <a class="btn btn-primary btn-sm" href="{% url 'core:tools_index' %}">Open All Tools Directory →</a>
+              </div>
               <div class="mega-menu__grid">
                 {% for slug, label, description, items in nav_tool_groups %}
                   <div class="mega-menu__col">
@@ -44,38 +76,25 @@
                 {% endfor %}
               </div>
               <div class="mega-menu__footer">
-                <a class="btn btn-primary btn-sm" href="{% url 'core:tools_index' %}">Browse all tools</a>
-                <span class="muted">Private processing · files deleted automatically</span>
+                <a class="btn btn-ghost btn-sm" href="{% url 'core:tools_index' %}">Browse all {{ nav_popular_tools|length|add:"52" }}+ tools</a>
+                <span class="muted">Zero-Upload Studio runs locally · Classic tools auto-delete files</span>
               </div>
             </div>
           </li>
+
           <li class="nav-item">
-            <a class="nav-link" href="{% url 'core:tools_index' %}">All tools</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="{% url 'blog:post_list' %}">Blog</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link nav-link--pricing" href="{% url 'monetization:pricing' %}">Pricing</a>
+            <a class="nav-link {% if active_nav == 'guides' %}active{% endif %}" href="{% url 'studio:guides' %}">
+              Guides
+            </a>
           </li>
         </ul>
 
         <div class="nav-utility">
-          {% if entitlement %}
-            <a class="quota-chip" href="{% url 'monetization:pricing' %}"
-               title="{% if entitlement.plan_code %}{{ entitlement.plan_name }} plan{% else %}Ad-supported access{% endif %}">
-              {% if entitlement.plan_code and entitlement.daily_limit %}
-                <span class="quota-chip__dot quota-chip__dot--plan"></span>
-                <span class="quota-chip__label">{{ entitlement.remaining_today }} left today</span>
-              {% elif entitlement.ad_credits %}
-                <span class="quota-chip__dot"></span>
-                <span class="quota-chip__label">{{ entitlement.ad_credits }} ad unlock{{ entitlement.ad_credits|pluralize }}</span>
-              {% else %}
-                <span class="quota-chip__dot quota-chip__dot--empty"></span>
-                <span class="quota-chip__label">1 ad / conversion</span>
-              {% endif %}
-            </a>
-          {% endif %}
+          <button type="button" class="studio-quota-pill" id="studioQuotaPill"
+                  title="3 free local tasks every day — watch a short rewarded ad to unlock 3 more">
+            <span class="studio-quota-pill__dot" aria-hidden="true"></span>
+            <span id="studioQuotaText">3 free left</span>
+          </button>
 
           <button type="button" class="icon-button" id="themeToggle"
                   title="Toggle dark mode" aria-label="Toggle dark mode" aria-pressed="false">
@@ -93,7 +112,7 @@
           <div class="nav-item dropdown">
             <a class="nav-link dropdown-toggle icon-link" href="#" id="languageMenu" role="button"
                data-bs-toggle="dropdown" aria-expanded="false">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                    stroke-width="2" aria-hidden="true">
                 <circle cx="12" cy="12" r="10"></circle>
                 <path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"></path>
@@ -124,7 +143,7 @@
                     aria-expanded="false" aria-haspopup="true">
               <span class="account-button__avatar" aria-hidden="true">
                 {% if user.is_authenticated %}{{ user.username|first|upper }}{% else %}
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path>
                   </svg>
                 {% endif %}
@@ -138,7 +157,7 @@
                 <li><span class="dropdown-item-text small text-truncate">{{ user.email|default:user.username }}</span></li>
                 <li><hr class="dropdown-divider"></li>
                 <li><a class="dropdown-item" href="{% url 'monetization:account' %}">Dashboard</a></li>
-                <li><a class="dropdown-item" href="{% url 'monetization:pricing' %}">Plans & billing</a></li>
+                <li><a class="dropdown-item" href="{% url 'blog:post_list' %}">Blog</a></li>
                 {% if user.is_staff %}
                   <li><a class="dropdown-item" href="{% url 'admin:index' %}">Admin</a></li>
                 {% endif %}
@@ -153,7 +172,8 @@
                 <li><a class="dropdown-item" href="{% url 'monetization:login' %}">Log in</a></li>
                 <li><a class="dropdown-item" href="{% url 'monetization:signup' %}">Create free account</a></li>
                 <li><hr class="dropdown-divider"></li>
-                <li><a class="dropdown-item" href="{% url 'monetization:pricing' %}">See plans from $0.25</a></li>
+                <li><a class="dropdown-item" href="{% url 'blog:post_list' %}">Blog &amp; Tutorials</a></li>
+                <li><a class="dropdown-item" href="{% url 'studio:ai_roadmap' %}">Phase 2 AI Roadmap</a></li>
               {% endif %}
             </ul>
           </div>

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ meta.title }}{% endblock %}
+{% block extraheads %}
+  <script type="application/ld+json">{{ software_schema|safe }}</script>
+{% endblock %}
+
+{% block content %}
+<section class="studio-workspace">
+  <div class="container">
+    <header class="studio-header" data-reveal="up">
+      <span class="eyebrow">Privacy &amp; KYC Redactor · Flattened Canvas Export</span>
+      <h1>Mask <span class="gradient-text">Aadhaar, PAN &amp; Bank Details</span> Offline</h1>
+      <p>
+        Auto-detect sensitive identity patterns or drag blackout boxes directly on any PDF page inside your browser.
+        Every page is flattened into pixels so redacted text can never be selected or recovered.
+      </p>
+    </header>
+
+    <div class="studio-shell">
+      <div data-reveal="up" data-reveal-delay="70">
+        {% include "studio/includes/widget_redact.html" %}
+
+        {% if portal_presets %}
+          <section class="mt-5" aria-labelledby="redact-presets-heading">
+            <div class="section-head">
+              <div>
+                <h2 id="redact-presets-heading">KYC &amp; Privacy Workflows</h2>
+                <p>Pre-configured pattern scanners for everyday verification documents.</p>
+              </div>
+            </div>
+            <div class="preset-grid">
+              {% for item in portal_presets %}
+                <a class="preset-card spotlight-card" href="{% url 'studio:pseo_detail' item.slug %}">
+                  <div class="preset-card__meta">
+                    <span class="preset-card__badge">{{ item.badge_text }}</span>
+                    <span class="font-mono small text-muted">OFFLINE</span>
+                  </div>
+                  <h3>{{ item.h1 }}</h3>
+                  <p>{{ item.lead|truncatechars:95 }}</p>
+                </a>
+              {% endfor %}
+            </div>
+          </section>
+        {% endif %}
+      </div>
+
+      {% include "studio/includes/sidebar_ad.html" %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/vendor/pdfjs/pdf.min.js' %}" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+  <script src="{% static 'js/studio-redact.js' %}?v=20261221" defer></script>
+{% endblock %}

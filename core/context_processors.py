@@ -30,12 +30,12 @@ def seo(request):
     canonical = urlunsplit((scheme, host, path, "", ""))
     return {
         "seo_canonical": canonical,
-        "seo_site_name": getattr(settings, "BRAND_NAME", "OpenLovePDF"),
+        "seo_site_name": getattr(settings, "BRAND_NAME", "iDownloadPDF"),
         "seo_site_domain": host,
         "seo_default_description": getattr(
             settings,
             "SEO_DEFAULT_DESCRIPTION",
-            "Private online PDF tools to merge, split, compress, convert and edit PDFs.",
+            "Zero-upload client-side PDF studio: compress to exact KB, redact Aadhaar/PAN, generate instant PDFs and access 60+ PDF tools.",
         ),
         "seo_default_image": f"{scheme}://{host}{getattr(settings, 'META_DEFAULT_IMAGE', '/static/img/brand/idownloadpdf-og.png')}",
         "seo_language": get_language() or "en",
@@ -47,8 +47,8 @@ def brand(request):
     return {
         "nav_tool_groups": tools_by_category(),
         "nav_popular_tools": POPULAR_TOOLS,
-        "BRAND_NAME": getattr(settings, "BRAND_NAME", "OpenLovePDF"),
-        "BRAND_TAGLINE": getattr(settings, "BRAND_TAGLINE", "Every PDF tool. One open place."),
+        "BRAND_NAME": getattr(settings, "BRAND_NAME", "iDownloadPDF"),
+        "BRAND_TAGLINE": getattr(settings, "BRAND_TAGLINE", "Zero-Upload Document & Form Studio."),
         "BRAND_ICON": "/static/img/brand/idownloadpdf-icon.svg",
         "BRAND_LOGO": "/static/img/brand/idownloadpdf-logo.svg",
         "BRAND_OG_IMAGE": getattr(

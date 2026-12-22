@@ -1,190 +1,421 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}OpenLovePDF — Free Online PDF Tools to Merge, Split, Compress & Convert{% endblock %}
+{% block title %}iDownloadPDF — Zero-Upload Document & Form Studio | Free Browser PDF Tools{% endblock %}
 
 {% block content %}
-<section class="hero">
+<!-- ================================================================= HERO -->
+<section class="studio-hero">
+  <div class="studio-hero__mesh" aria-hidden="true"></div>
   <div class="container">
-    <div class="hero__inner">
-      <div>
-        <p class="eyebrow">{{ tool_count }} tools · No install · Files never trained on</p>
-        <h1>Every PDF tool.<br><span class="gradient-text">One open place.</span></h1>
-        <p class="hero__lead">
-          Merge, split, compress, scan and convert PDFs to Word, Excel,
-          PowerPoint, JPG or Markdown and also reverse conversion— right in your browser. Start with one
-          short ad per conversion, or subscribe from $0.25/month for 25 tool uses every day.
+    <div class="studio-hero__grid">
+      <div data-reveal="up">
+        <span class="eyebrow">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Zero-Upload Browser Engine · 100% Local Privacy
+        </span>
+
+        <h1 class="studio-hero__title">
+          Create, clean &amp; compress PDFs.<br>
+          <span class="gradient-text">Never upload a byte.</span>
+        </h1>
+
+        <p class="studio-hero__lead">
+          The modern everyday document studio for portals, taxes, KYC and study.
+          Hit exact <strong>50KB / 100KB / 200KB</strong> limits, auto-mask <strong>Aadhaar &amp; PAN</strong>,
+          generate crisp <strong>HRA receipts &amp; GST invoices</strong>, and access
+          <strong>{{ tool_count }}+ classic PDF tools</strong> — completely free to start with 3 daily tasks.
         </p>
-        <div class="hero__actions">
-          <a class="btn btn-primary btn-lg" href="{% url 'tools:merge_pdf' %}">Merge PDFs free</a>
-          <a class="btn btn-ghost btn-lg" href="{% url 'core:tools_index' %}">Browse all tools</a>
+
+        <div class="studio-hero__actions">
+          <a class="btn btn-primary btn-lg" href="{% url 'studio:compress' %}">
+            Compress to Exact KB
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="{% url 'studio:redact' %}">
+            Mask Aadhaar / PAN
+          </a>
+          <a class="btn btn-ghost btn-lg" href="{% url 'core:tools_index' %}">
+            All {{ tool_count }} Tools
+          </a>
         </div>
-        <div class="hero__trust">
-          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg> Files deleted automatically</span>
-          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg> No watermarks</span>
-          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg> No account required to start</span>
+
+        <div class="studio-hero__badges">
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+            0 bytes uploaded in Studio
+          </span>
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+            3 free tasks/day + Rewarded Ad
+          </span>
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+            Zero watermarks · No signup
+          </span>
         </div>
       </div>
 
-      <div class="hero__panel" aria-label="Popular tools">
-        <p class="hero__panel-title">Most used right now</p>
-        <div class="tool-grid" style="grid-template-columns: 1fr 1fr;">
-          {% for tool in popular_tools|slice:":4" %}
-            <a class="tool-tile" href="{% url tool.url_name %}">
-              <div class="tool-tile__top">
-                <span class="tool-tile__badge tool-tile__badge--{{ tool.category }} tool-tile__badge--pop">{{ tool.badge }}</span>
+      <!-- Interactive Live Studio Console Preview -->
+      <div class="hero-console" id="heroStudioConsole" data-reveal="scale" data-reveal-delay="120" aria-label="Interactive Zero-Upload Studio Preview">
+        <div class="hero-console__bar">
+          <span class="hero-console__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="hero-console__status">
+            <span class="studio-quota-pill__dot" aria-hidden="true"></span>
+            LOCAL ENGINE · 0 B SENT
+          </span>
+        </div>
+
+        <div class="hero-console__tabs" role="tablist" aria-label="Studio engine previews">
+          <button type="button" class="hero-console__tab is-active" data-console-tab="compress" role="tab" aria-selected="true">100KB Target</button>
+          <button type="button" class="hero-console__tab" data-console-tab="redact" role="tab" aria-selected="false">KYC Redact</button>
+          <button type="button" class="hero-console__tab" data-console-tab="generate" role="tab" aria-selected="false">Doc Maker</button>
+          <button type="button" class="hero-console__tab" data-console-tab="bills" role="tab" aria-selected="false">Bills → CSV</button>
+        </div>
+
+        <div class="hero-console__stage">
+          <!-- Pane 1: Exact KB -->
+          <div class="console-pane is-active" data-console-pane="compress">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <strong style="font-size: 0.95rem;">SSC_Marksheet_Scan.pdf</strong>
+              <span class="preset-card__badge">Target: 100 KB</span>
+            </div>
+            <div class="console-metric-row">
+              <div class="console-metric">
+                <span>Original</span>
+                <strong>2.48 MB</strong>
               </div>
-              <p class="tool-tile__name">{{ tool.label }}</p>
-              <p class="tool-tile__desc">{{ tool.description|truncatechars:62 }}</p>
-            </a>
-          {% endfor %}
+              <div class="console-metric">
+                <span>Output</span>
+                <strong class="accent">94.2 KB</strong>
+              </div>
+              <div class="console-metric">
+                <span>Uploaded</span>
+                <strong>0 Bytes</strong>
+              </div>
+            </div>
+            <div class="console-progress"><div class="console-progress__bar"></div></div>
+            <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap">
+              <span class="small text-secondary font-mono">Binary-search DPI · Crisp text kept</span>
+              <a class="btn btn-primary btn-sm" href="{% url 'studio:compress' %}">Open Compressor →</a>
+            </div>
+          </div>
+
+          <!-- Pane 2: KYC Redactor -->
+          <div class="console-pane" data-console-pane="redact">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <strong style="font-size: 0.95rem;">Aadhaar_PAN_KYC.pdf</strong>
+              <span class="preset-card__badge">3 PII Found</span>
+            </div>
+            <div class="redact-demo-doc">
+              <div>UID / Aadhaar: <span class="redact-bar">XXXX XXXX</span> <strong>4821</strong></div>
+              <div>PAN Number: <span class="redact-bar">ABCDE1234F</span></div>
+              <div>Mobile: <span class="redact-bar">+91 98765</span> <strong>43210</strong></div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap">
+              <span class="small text-secondary font-mono">Flattened canvas · Uncopyable text</span>
+              <a class="btn btn-primary btn-sm" href="{% url 'studio:redact' %}">Open Redactor →</a>
+            </div>
+          </div>
+
+          <!-- Pane 3: Doc Generator -->
+          <div class="console-pane" data-console-pane="generate">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <strong style="font-size: 0.95rem;">Instant Vector PDF Forms</strong>
+              <span class="preset-card__badge">5 Templates</span>
+            </div>
+            <div class="console-metric-row">
+              <div class="console-metric">
+                <span>HRA Tax</span>
+                <strong class="accent">Rent</strong>
+              </div>
+              <div class="console-metric">
+                <span>Billing</span>
+                <strong>Invoice</strong>
+              </div>
+              <div class="console-metric">
+                <span>Study</span>
+                <strong>1-Page</strong>
+              </div>
+            </div>
+            <p class="small text-secondary mb-3">
+              Fill a structured form with live A4 preview and download crisp vector PDFs built locally with <code>pdf-lib</code>.
+            </p>
+            <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap">
+              <span class="small text-secondary font-mono">No watermark · Print-ready A4</span>
+              <a class="btn btn-primary btn-sm" href="{% url 'studio:generators' %}">Open Generators →</a>
+            </div>
+          </div>
+
+          <!-- Pane 4: Bills & Statements -->
+          <div class="console-pane" data-console-pane="bills">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <strong style="font-size: 0.95rem;">Bills Grid &amp; Statement CSV</strong>
+              <span class="preset-card__badge">A4 + Excel</span>
+            </div>
+            <div class="redact-demo-doc">
+              <div>2026-11-04 · UPI / Swiggy · <strong>₹640.00</strong></div>
+              <div>2026-11-08 · Broadband Bill · <strong>₹1,178.00</strong></div>
+              <div>2026-11-12 · Client Payout · <strong style="color:var(--brand-emerald)">+₹48,500</strong></div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap">
+              <span class="small text-secondary font-mono">4-up receipts or instant CSV export</span>
+              <a class="btn btn-primary btn-sm" href="{% url 'studio:bills' %}">Open Bill Studio →</a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="container py-4" aria-labelledby="popular-heading">
-  <div class="section-head">
-    <div>
-      <h2 id="popular-heading">Start with a popular tool</h2>
-      <p>One click, no sign-up. The free path is one short ad per conversion.</p>
+<!-- ======================================================= TELEMETRY STRIP -->
+<section class="container" aria-label="Platform highlights">
+  <div class="telemetry-strip">
+    <div class="telemetry-card spotlight-card" data-reveal="up" data-reveal-delay="0">
+      <div class="telemetry-card__num" data-count-to="0" data-count-suffix=" Bytes">0 Bytes</div>
+      <div class="telemetry-card__label">Uploaded in Studio</div>
+      <p class="telemetry-card__sub">Everything runs inside your local browser tab</p>
     </div>
-    <a class="btn btn-ghost btn-sm" href="{% url 'core:tools_index' %}">All {{ tool_count }} tools</a>
+    <div class="telemetry-card spotlight-card" data-reveal="up" data-reveal-delay="80">
+      <div class="telemetry-card__num" data-count-to="3" data-count-suffix=" Free / Day">3 Free / Day</div>
+      <div class="telemetry-card__label">Zero Paid Transactions</div>
+      <p class="telemetry-card__sub">Watch 1 short ad to unlock +3 more tasks anytime</p>
+    </div>
+    <div class="telemetry-card spotlight-card" data-reveal="up" data-reveal-delay="160">
+      <div class="telemetry-card__num" data-count-to="{{ tool_count }}" data-count-suffix="+">{{ tool_count }}+</div>
+      <div class="telemetry-card__label">Classic Tools Preserved</div>
+      <p class="telemetry-card__sub">Every converter ready under All Tools in navbar</p>
+    </div>
+    <div class="telemetry-card spotlight-card" data-reveal="up" data-reveal-delay="240">
+      <div class="telemetry-card__num" data-count-to="{{ pseo_count }}" data-count-suffix="+ Presets">{{ pseo_count }}+ Presets</div>
+      <div class="telemetry-card__label">Portal-Ready Workflows</div>
+      <p class="telemetry-card__sub">SSC, Passport, EPFO, UPSC, KYC, HRA &amp; Bills</p>
+    </div>
   </div>
+</section>
+
+<!-- ================================================ 4 FLAGSHIP STUDIO BENTO -->
+<section class="container py-4" aria-labelledby="studio-heading">
+  <div class="section-head" data-reveal="up">
+    <div>
+      <span class="eyebrow">Zero-Upload Client-Side Studio</span>
+      <h2 id="studio-heading">Four everyday workflows built for speed &amp; privacy</h2>
+      <p>Designed around real daily problems — government KB caps, KYC masking, tax receipts and expense claims.</p>
+    </div>
+    <a class="btn btn-ghost btn-sm" href="{% url 'studio:guides' %}">Browse all portal presets →</a>
+  </div>
+
+  <div class="bento-grid">
+    <a class="bento-card spotlight-card" href="{% url 'studio:compress' %}" data-reveal="up" data-reveal-delay="0">
+      <div class="bento-card__top">
+        <span class="bento-card__icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>
+        </span>
+        <span class="bento-card__pill">50KB · 100KB · 200KB</span>
+      </div>
+      <h3>Exact-KB Target Compressor</h3>
+      <p>
+        Stop fighting portal upload errors. Our browser binary-search engine iteratively optimizes DPI &amp; quality until your PDF lands strictly under your exact KB cap.
+      </p>
+      <div class="bento-card__tags">
+        <span>SSC 100KB</span><span>Passport 200KB</span><span>EPFO 100KB</span><span>UPSC 300KB</span>
+      </div>
+      <span class="bento-card__cta">Launch Exact-KB Compressor <span>→</span></span>
+    </a>
+
+    <a class="bento-card spotlight-card" href="{% url 'studio:redact' %}" data-reveal="up" data-reveal-delay="90">
+      <div class="bento-card__top">
+        <span class="bento-card__icon bento-card__icon--cobalt" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12h6"/></svg>
+        </span>
+        <span class="bento-card__pill">AUTO-PII · FLATTENED</span>
+      </div>
+      <h3>Privacy &amp; KYC PDF Redactor</h3>
+      <p>
+        Auto-detect 12-digit Aadhaar, 10-char PAN, phone numbers, emails or custom words — or draw manual blackout/blur boxes on canvas and permanently flatten pages.
+      </p>
+      <div class="bento-card__tags">
+        <span>Mask Aadhaar</span><span>Blackout PAN</span><span>Bank Account</span><span>Uncopyable PDF</span>
+      </div>
+      <span class="bento-card__cta">Launch KYC Redactor <span>→</span></span>
+    </a>
+
+    <a class="bento-card spotlight-card" href="{% url 'studio:generators' %}" data-reveal="up" data-reveal-delay="140">
+      <div class="bento-card__top">
+        <span class="bento-card__icon bento-card__icon--teal" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </span>
+        <span class="bento-card__pill">LIVE A4 · VECTOR PDF</span>
+      </div>
+      <h3>Instant Document Generators</h3>
+      <p>
+        Fill a clean form with live A4 preview and instantly download print-ready vector PDFs — HRA rent receipts, freelance GST invoices, letters and 1-page study cheat-sheets.
+      </p>
+      <div class="bento-card__tags">
+        <span>HRA Rent Receipt</span><span>GST Invoice</span><span>Resignation</span><span>Study Sheet</span>
+      </div>
+      <span class="bento-card__cta">Open Document Generators <span>→</span></span>
+    </a>
+
+    <a class="bento-card spotlight-card" href="{% url 'studio:bills' %}" data-reveal="up" data-reveal-delay="210">
+      <div class="bento-card__top">
+        <span class="bento-card__icon bento-card__icon--amber" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        </span>
+        <span class="bento-card__pill">A4 GRID · CSV / EXCEL</span>
+      </div>
+      <h3>Bill Grid &amp; Statement Extractor</h3>
+      <p>
+        Snap multiple utility bills &amp; receipt photos into tidy 1-up, 2-up or 4-up A4 reimbursement PDFs — or extract text-based PDF bank statements directly into clean CSV/Excel.
+      </p>
+      <div class="bento-card__tags">
+        <span>Receipts → A4</span><span>Utility Bills</span><span>Statement → CSV</span><span>Expense Claims</span>
+      </div>
+      <span class="bento-card__cta">Open Bill &amp; Statement Studio <span>→</span></span>
+    </a>
+  </div>
+</section>
+
+<!-- ============================================ HIGH-INTENT PORTAL PRESETS -->
+<section class="container py-5" aria-labelledby="presets-heading">
+  <div class="section-head" data-reveal="up">
+    <div>
+      <span class="eyebrow">1-Click Portal Presets</span>
+      <h2 id="presets-heading">Pre-configured for everyday portals &amp; forms</h2>
+      <p>Pick your exact target — every page loads the local tool already tuned to your requirement.</p>
+    </div>
+    <a class="btn btn-ghost btn-sm" href="{% url 'studio:guides' %}">View all {{ pseo_count }} guides →</a>
+  </div>
+
+  <div class="preset-grid">
+    {% for item in featured_presets %}
+      <a class="preset-card spotlight-card" href="{% url 'studio:pseo_detail' item.slug %}" data-reveal="up" data-reveal-stagger>
+        <div class="preset-card__meta">
+          <span class="preset-card__badge">{{ item.badge_text|default:item.tool_meta.label }}</span>
+          <span class="font-mono small text-muted">LOCAL</span>
+        </div>
+        <h3>{{ item.h1 }}</h3>
+        <p>{{ item.lead|truncatechars:105 }}</p>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ================================================ PRIVACY ARCHITECTURE -->
+<section class="container py-4" aria-labelledby="privacy-heading">
+  <div class="privacy-band" data-reveal="scale">
+    <div style="position: relative; z-index: 1; max-width: 68ch;">
+      <span class="eyebrow" style="background: rgba(16, 217, 168, 0.14); border-color: rgba(16, 217, 168, 0.35); color: #5efce0;">
+        Why Zero-Upload Wins
+      </span>
+      <h2 id="privacy-heading" class="mt-3 mb-2" style="font-size: clamp(1.75rem, 3.4vw, 2.55rem); font-weight: 800;">
+        Sensitive Aadhaar, PAN &amp; bank PDFs belong on your device — not our servers.
+      </h2>
+      <p class="mb-0" style="font-size: 1.02rem; line-height: 1.65;">
+        Traditional PDF websites upload your private financial &amp; identity documents over the internet.
+        iDownloadPDF Studio executes <strong>PDF.js + pdf-lib + HTML5 Canvas</strong> directly inside your browser sandbox.
+      </p>
+    </div>
+
+    <div class="privacy-steps">
+      <div class="privacy-step" data-reveal="up" data-reveal-delay="60">
+        <span class="privacy-step__num">01 / OPEN LOCALLY</span>
+        <h3>Reads straight from RAM</h3>
+        <p>When you select a PDF or photo in our Studio, your browser reads it via FileReader — zero network upload request is ever sent.</p>
+      </div>
+      <div class="privacy-step" data-reveal="up" data-reveal-delay="140">
+        <span class="privacy-step__num">02 / PROCESS IN BROWSER</span>
+        <h3>Real-time compression &amp; flattening</h3>
+        <p>Exact-KB downsampling, PII coordinate scanning, canvas redaction and vector PDF generation happen instantaneously on your CPU.</p>
+      </div>
+      <div class="privacy-step" data-reveal="up" data-reveal-delay="220">
+        <span class="privacy-step__num">03 / DOWNLOAD CLEAN PDF</span>
+        <h3>Instant save, zero residue</h3>
+        <p>Close the tab and every byte vanishes from memory. No hidden cloud copies, no watermarks and no data harvesting.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================== HONEST 3-FREE / REWARDED MODEL -->
+<section class="container py-5" aria-labelledby="free-model-heading">
+  <div class="modern-card spotlight-card" data-reveal="up" style="padding: clamp(1.5rem, 4vw, 2.75rem);">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-7">
+        <span class="eyebrow">Transparent Ad-Supported Access</span>
+        <h2 id="free-model-heading" class="mt-3 mb-2" style="font-size: clamp(1.65rem, 3vw, 2.3rem); font-weight: 800;">
+          3 free Studio tasks every day — zero credit cards required.
+        </h2>
+        <p class="text-secondary mb-3" style="font-size: 1rem; line-height: 1.68;">
+          Every visitor starts each day with <strong>3 completely free local downloads</strong> across Exact-KB Compress,
+          KYC Redactor, Instant Generators and Bill Studio. Need more? Watch one short, clearly labeled
+          <strong>Rewarded Ad</strong> to unlock <strong>+3 more tasks immediately</strong> — no deceptive banners next to download buttons, ever.
+        </p>
+        <div class="d-flex gap-2 flex-wrap">
+          <button type="button" class="btn btn-primary" data-open-studio-reward>
+            Check Today's Free Allowance
+          </button>
+          <a class="btn btn-ghost" href="{% url 'studio:ai_roadmap' %}">
+            See Phase 2 AI Studio Roadmap
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="row g-3">
+          <div class="col-6">
+            <div class="result-stat">
+              <span>Daily Free</span>
+              <strong class="is-saved">3 Tasks</strong>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="result-stat">
+              <span>Rewarded Unlock</span>
+              <strong>+3 Tasks</strong>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="result-stat">
+              <span>Paid Checkout</span>
+              <strong>₹0 / $0</strong>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="result-stat">
+              <span>Privacy Mode</span>
+              <strong class="is-saved">100% Local</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================== ALL 60+ CLASSIC TOOLS PRESERVED -->
+<section class="container pb-5" aria-labelledby="classic-tools-heading">
+  <div class="section-head" data-reveal="up">
+    <div>
+      <span class="eyebrow">Classic All-Tools Suite · Kept Intact</span>
+      <h2 id="classic-tools-heading">Plus all {{ tool_count }} already-built PDF &amp; Office tools</h2>
+      <p>Every tool you already rely on — Merge, Split, Word, Excel, PowerPoint, OCR &amp; Markdown — lives neatly under <strong>All Tools</strong> in the navbar.</p>
+    </div>
+    <a class="btn btn-primary btn-sm" href="{% url 'core:tools_index' %}">Open All {{ tool_count }} Tools →</a>
+  </div>
+
   <div class="tool-grid">
     {% for tool in popular_tools %}
-      <a class="tool-tile" href="{% url tool.url_name %}">
+      <a class="tool-tile" href="{% url tool.url_name %}" data-reveal="up" data-reveal-stagger>
         <div class="tool-tile__top">
           <span class="tool-tile__badge tool-tile__badge--{{ tool.category }}">{{ tool.badge }}</span>
           {% if tool.accepts %}<span class="chip">{{ tool.accepts }}</span>{% endif %}
         </div>
         <p class="tool-tile__name">{{ tool.label }}</p>
         <p class="tool-tile__desc">{{ tool.description }}</p>
-        <span class="tool-tile__cta">Open tool →</span>
+        <span class="tool-tile__cta">Open classic tool →</span>
       </a>
     {% endfor %}
-  </div>
-</section>
-
-<section class="container py-5" aria-labelledby="categories-heading">
-  <div class="section-head">
-    <div>
-      <h2 id="categories-heading">Everything you need for documents</h2>
-      <p>Grouped so you can find the right converter in seconds.</p>
-    </div>
-  </div>
-  {% for slug, label, description, items in tool_groups %}
-    <div class="category-block" id="{{ slug }}">
-      <h2>{{ label }}</h2>
-      <p class="category-block__desc">{{ description }}</p>
-      <div class="tool-grid">
-        {% for tool in items|slice:":6" %}
-          <a class="tool-tile" href="{% url tool.url_name %}">
-            <div class="tool-tile__top">
-              <span class="tool-tile__badge tool-tile__badge--{{ tool.category }}">{{ tool.badge }}</span>
-            </div>
-            <p class="tool-tile__name">{{ tool.label }}</p>
-            <p class="tool-tile__desc">{{ tool.description }}</p>
-          </a>
-        {% endfor %}
-        {% if items|length > 6 %}
-          <a class="tool-tile" href="{% url 'core:tools_index' %}#{{ slug }}">
-            <div class="tool-tile__top"><span class="tool-tile__badge tool-tile__badge--utilities">+{{ items|length|add:"-6" }}</span></div>
-            <p class="tool-tile__name">More {{ label|lower }}</p>
-            <p class="tool-tile__desc">See every tool in this category.</p>
-            <span class="tool-tile__cta">Browse →</span>
-          </a>
-        {% endif %}
-      </div>
-    </div>
-  {% endfor %}
-</section>
-
-<section class="container pb-5" aria-labelledby="pricing-teaser">
-  <div class="modern-card" style="padding: clamp(1.5rem, 4vw, 2.75rem);">
-    <div class="row g-4 align-items-center">
-      <div class="col-lg-6">
-        <p class="eyebrow">Honest monetisation</p>
-        <h2 id="pricing-teaser" style="font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800;">
-          Nothing is secretly free — and that is the point.
-        </h2>
-        <p class="text-secondary mb-3">
-          Every conversion is funded one of two ways. Watch one short sponsored
-          ad for the whole tool run, or subscribe for a daily allowance:
-          <strong>$0.25/month for 25 uses/day</strong>,
-          <strong>$0.50 for 60</strong>, <strong>$0.75 for 90</strong>, or
-          <strong>$1 for 100/day for 3 months</strong>.
-          One conversion counts once, however many files it contains.
-        </p>
-        <div class="d-flex gap-2 flex-wrap">
-          <a class="btn btn-primary" href="{% url 'monetization:pricing' %}">See plans from $0.25</a>
-          <a class="btn btn-ghost" href="{% url 'tools:merge_pdf' %}">Try with an ad</a>
-        </div>
-      </div>
-      <div class="col-lg-6">
-        <div class="row g-3">
-          <div class="col-6">
-            <div class="account-stat__item" style="text-align:left;padding:1rem;">
-              <span class="account-stat__value">$0.25</span>
-              <span class="account-stat__label">25 uses / day · 1 months</span>
-            </div>
-          </div>
-          <div class="col-6">
-            <div class="account-stat__item" style="text-align:left;padding:1rem;">
-              <span class="account-stat__value">$0.50</span>
-              <span class="account-stat__label">50 uses / day · 1 months</span>
-            </div>
-          </div>
-          <div class="col-6">
-            <div class="account-stat__item" style="text-align:left;padding:1rem;">
-              <span class="account-stat__value">$0.75</span>
-              <span class="account-stat__label">75 uses / day · 1 months</span>
-            </div>
-          </div>
-
-          <div class="col-6">
-            <div class="account-stat__item" style="text-align:left;padding:1rem;">
-              <span class="account-stat__value">$1</span>
-              <span class="account-stat__label">100 uses / day · 3 months</span>
-            </div>
-          </div>
-          <div class="col-6">
-            <div class="account-stat__item" style="text-align:left;padding:1rem;">
-              <span class="account-stat__value">1 ad</span>
-              <span class="account-stat__label">1 conversion, no plan</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="container pb-5" aria-labelledby="trust-heading">
-  <div class="section-head">
-    <div>
-      <h2 id="trust-heading">Built for trust</h2>
-      <p>Security and privacy are features, not fine print.</p>
-    </div>
-  </div>
-  <div class="pricing-note">
-    <div class="pricing-note__card">
-      <h3>Your files are temporary</h3>
-      <p>Uploads live in an isolated temporary directory and are deleted automatically. We never use them to train models.</p>
-    </div>
-    <div class="pricing-note__card">
-      <h3>Hardened processing</h3>
-      <p>Every upload is validated by file signature, converted with isolated tools and served with safe headers.</p>
-    </div>
-    <div class="pricing-note__card">
-      <h3>No lock-in</h3>
-      <p>Cancel a plan any time. Keep using the free path with one ad per conversion whenever you need it.</p>
-    </div>
-    <div class="pricing-note__card">
-      <h3>Works everywhere</h3>
-      <p>Desktop, tablet and phone. Installable as an app and usable offline for previously visited pages.</p>
-    </div>
   </div>
 </section>
 {% endblock %}

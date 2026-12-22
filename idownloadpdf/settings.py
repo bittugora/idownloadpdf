@@ -49,15 +49,15 @@ def env_list(name: str, default: str = "") -> list[str]:
 # ---------------------------------------------------------------------------
 # Core identity
 # ---------------------------------------------------------------------------
-BRAND_NAME = os.getenv("BRAND_NAME", "OpenLovePDF")
+BRAND_NAME = os.getenv("BRAND_NAME", "iDownloadPDF")
 BRAND_TAGLINE = os.getenv(
-    "BRAND_TAGLINE", "Every PDF tool. One open place."
+    "BRAND_TAGLINE", "Zero-Upload Document & Form Studio."
 )
 SEO_SITE_PROTOCOL = os.getenv("SEO_SITE_PROTOCOL", "https")
 SEO_SITE_DOMAIN = os.getenv("SEO_SITE_DOMAIN", "idownloadpdf.com")
 SUPPORT_EMAIL = os.getenv("SUPPORT_EMAIL", "support@idownloadpdf.com")
 CONTACT_EMAIL = os.getenv("CONTACT_EMAIL", SUPPORT_EMAIL)
-DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", f"OpenLovePDF <{SUPPORT_EMAIL}>")
+DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", f"iDownloadPDF <{SUPPORT_EMAIL}>")
 
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "")
 if not SECRET_KEY:
@@ -103,6 +103,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "django.contrib.humanize",
     "core.apps.CoreConfig",
+    "studio.apps.StudioConfig",
     "blog.apps.BlogConfig",
     "tools.apps.ToolsConfig",
     "monetization.apps.MonetizationConfig",
@@ -317,9 +318,9 @@ META_USE_TITLE_TAG = True
 META_NAMESPACES = {"og": "https://ogp.me/ns#"}
 META_DEFAULT_IMAGE = os.getenv("META_DEFAULT_IMAGE", "/static/img/brand/idownloadpdf-og.png")
 SEO_DEFAULT_DESCRIPTION = (
-    "OpenLovePDF is a fast, private online PDF toolkit. Merge, split, compress, "
-    "rotate, protect, unlock and convert PDFs to Word, Excel, PowerPoint, JPG, "
-    "Markdown and back — free to start, with one short ad per conversion."
+    "iDownloadPDF is a zero-upload, browser-based document & form studio. Compress PDFs "
+    "under 50KB/100KB/200KB, auto-redact Aadhaar & PAN locally, generate HRA rent receipts "
+    "& GST invoices, and access 60+ classic PDF tools — 3 free daily tasks, no signup."
 )
 
 DJANGO_CHECK_SEO_SETTINGS = {
@@ -333,9 +334,9 @@ DJANGO_CHECK_SEO_SETTINGS = {
 PWA_SERVICE_WORKER_PATH = BASE_DIR / "static/js/serviceworker.js"
 PWA_APP_DEBUG_MODE = DEBUG
 PWA_APP_NAME = BRAND_NAME
-PWA_APP_DESCRIPTION = f"{BRAND_NAME} — private online PDF tools"
-PWA_APP_THEME_COLOR = "#F43F5E"
-PWA_APP_BACKGROUND_COLOR = "#FFFFFF"
+PWA_APP_DESCRIPTION = f"{BRAND_NAME} — Zero-Upload Document & Form Studio"
+PWA_APP_THEME_COLOR = "#00B894"
+PWA_APP_BACKGROUND_COLOR = "#050811"
 PWA_APP_DISPLAY = "standalone"
 PWA_APP_SCOPE = "/"
 PWA_APP_ORIENTATION = "any"
@@ -362,9 +363,10 @@ PWA_APP_SCREENSHOTS = [
     }
 ]
 PWA_APP_SHORTCUTS = [
-    {"name": "Merge PDF", "url": "/tools/merge-pdf/", "description": "Combine PDF files"},
-    {"name": "Compress PDF", "url": "/tools/compress-pdf/", "description": "Shrink a PDF"},
-    {"name": "PDF to Word", "url": "/tools/pdf-to-word/", "description": "Convert PDF to DOCX"},
+    {"name": "Exact-KB Compress", "url": "/studio/compress/", "description": "Compress PDF under 50KB/100KB/200KB locally"},
+    {"name": "KYC Redactor", "url": "/studio/redact/", "description": "Mask Aadhaar & PAN locally in browser"},
+    {"name": "Doc Generators", "url": "/studio/generators/", "description": "HRA Rent Receipt, Invoice & Study PDFs"},
+    {"name": "All 60+ Tools", "url": "/tools/", "description": "Browse all classic PDF & Office converters"},
 ]
 
 # ---------------------------------------------------------------------------

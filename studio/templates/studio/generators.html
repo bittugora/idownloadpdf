@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ meta.title }}{% endblock %}
+{% block extraheads %}
+  <script type="application/ld+json">{{ software_schema|safe }}</script>
+{% endblock %}
+
+{% block content %}
+<section class="studio-workspace">
+  <div class="container">
+    <header class="studio-header" data-reveal="up">
+      <span class="eyebrow">Instant Form-to-PDF Studio · Crisp Vector PDFs</span>
+      <h1>Generate <span class="gradient-text">Ready-to-Download PDFs</span> in Seconds</h1>
+      <p>
+        Fill a clean form with live A4 preview and click Download PDF — HRA rent receipts, freelance GST invoices,
+        formal resignation letters, leave applications and 1-page exam revision cheat-sheets.
+      </p>
+    </header>
+
+    <div class="studio-shell studio-shell--wide" data-reveal="up" data-reveal-delay="70">
+      {% include "studio/includes/widget_generators.html" %}
+
+      {% if portal_presets %}
+        <section class="mt-5" aria-labelledby="gen-presets-heading">
+          <div class="section-head">
+            <div>
+              <h2 id="gen-presets-heading">Popular Instant PDF Templates</h2>
+              <p>Each template generates clean, watermark-free vector PDFs locally in your browser.</p>
+            </div>
+          </div>
+          <div class="preset-grid">
+            {% for item in portal_presets %}
+              <a class="preset-card spotlight-card" href="{% url 'studio:pseo_detail' item.slug %}">
+                <div class="preset-card__meta">
+                  <span class="preset-card__badge">{{ item.badge_text }}</span>
+                  <span class="font-mono small text-muted">VECTOR PDF</span>
+                </div>
+                <h3>{{ item.h1 }}</h3>
+                <p>{{ item.lead|truncatechars:95 }}</p>
+              </a>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+  <script src="{% static 'js/studio-generators.js' %}?v=20261221" defer></script>
+{% endblock %}

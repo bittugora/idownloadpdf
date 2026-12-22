@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ meta.title }}{% endblock %}
+{% block extraheads %}
+  <script type="application/ld+json">{{ software_schema|safe }}</script>
+{% endblock %}
+
+{% block content %}
+<section class="studio-workspace">
+  <div class="container">
+    <header class="studio-header" data-reveal="up">
+      <span class="eyebrow">Bill Grid &amp; Statement Extractor · Zero Upload</span>
+      <h1>Format <span class="gradient-text">Bills to A4 PDF</span> or Extract Statements to CSV</h1>
+      <p>
+        Snap messy receipt photos into neat 1-up, 2-up or 4-up A4 reimbursement sheets — or extract structured rows
+        from digital PDF bank statements &amp; bills into Excel/CSV privately inside your browser.
+      </p>
+    </header>
+
+    <div class="studio-shell">
+      <div data-reveal="up" data-reveal-delay="70">
+        {% include "studio/includes/widget_bills.html" %}
+
+        {% if portal_presets %}
+          <section class="mt-5" aria-labelledby="bill-presets-heading">
+            <div class="section-head">
+              <div>
+                <h2 id="bill-presets-heading">Expense &amp; Statement Workflows</h2>
+                <p>Built for tax filing, corporate expense claims and freelance bookkeeping.</p>
+              </div>
+            </div>
+            <div class="preset-grid">
+              {% for item in portal_presets %}
+                <a class="preset-card spotlight-card" href="{% url 'studio:pseo_detail' item.slug %}">
+                  <div class="preset-card__meta">
+                    <span class="preset-card__badge">{{ item.badge_text }}</span>
+                    <span class="font-mono small text-muted">LOCAL</span>
+                  </div>
+                  <h3>{{ item.h1 }}</h3>
+                  <p>{{ item.lead|truncatechars:95 }}</p>
+                </a>
+              {% endfor %}
+            </div>
+          </section>
+        {% endif %}
+      </div>
+
+      {% include "studio/includes/sidebar_ad.html" %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/vendor/pdfjs/pdf.min.js' %}" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+  <script src="{% static 'js/studio-bills.js' %}?v=20261221" defer></script>
+{% endblock %}

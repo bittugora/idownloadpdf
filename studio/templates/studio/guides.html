@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}{{ meta.title }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <header class="page-head" data-reveal="up">
+    <span class="eyebrow">Programmatic Portal Guides · {{ pseo_count }} Ready Workflows</span>
+    <h1>Everyday PDF Presets &amp; <span class="gradient-text">Portal Guides</span></h1>
+    <p class="page-deck">
+      Every guide opens a pre-configured zero-upload browser tool tuned to exact portal size limits,
+      KYC masking rules, tax receipt formats or expense workflows. Also read in-depth tutorials on our
+      <a href="{% url 'blog:post_list' %}">Blog</a> or explore our <a href="{% url 'studio:ai_roadmap' %}">Phase 2 AI Roadmap</a>.
+    </p>
+  </header>
+
+  <div class="d-flex justify-content-center gap-2 flex-wrap mb-4" data-reveal="up" data-reveal-delay="70">
+    {% for key, meta_info, items in pseo_groups %}
+      <a class="chip" href="#group-{{ key }}">{{ meta_info.label }} ({{ items|length }})</a>
+    {% endfor %}
+    <a class="chip" href="{% url 'blog:post_list' %}">Blog Articles →</a>
+    <a class="chip" href="{% url 'studio:ai_roadmap' %}">Phase 2 AI Studio →</a>
+  </div>
+
+  {% for key, meta_info, items in pseo_groups %}
+    <section class="category-block" id="group-{{ key }}" data-reveal="up">
+      <div class="section-head">
+        <div>
+          <h2>{{ meta_info.label }}</h2>
+          <p>{{ meta_info.summary }}</p>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="{% url meta_info.route_name %}">Open {{ meta_info.nav_label }} →</a>
+      </div>
+      <div class="preset-grid">
+        {% for item in items %}
+          <a class="preset-card spotlight-card" href="{% url 'studio:pseo_detail' item.slug %}">
+            <div class="preset-card__meta">
+              <span class="preset-card__badge">{{ item.badge_text|default:meta_info.badge }}</span>
+              <span class="font-mono small text-muted">0 B UPLOAD</span>
+            </div>
+            <h3>{{ item.h1 }}</h3>
+            <p>{{ item.lead|truncatechars:110 }}</p>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+  {% endfor %}
+</div>
+{% endblock %}

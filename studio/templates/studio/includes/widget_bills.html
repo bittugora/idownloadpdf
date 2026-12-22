@@ -1,0 +1,87 @@
+{% load static %}
+<div class="studio-panel" id="billStudioRoot"
+     data-default-tab="{{ default_tab|default:'grid' }}"
+     data-pdf-worker="{% static 'js/vendor/pdfjs/pdf.worker.min.js' %}">
+
+  <div class="zero-upload-banner">
+    <span class="zero-upload-banner__left">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--brand-emerald)" stroke-width="2.4" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span>Private Expense &amp; Finance Studio · <strong>0 bytes sent to servers</strong></span>
+    </span>
+    <span class="zero-upload-banner__badge" data-studio-remaining>3 free tasks left today</span>
+  </div>
+
+  <div class="gen-tabs" role="tablist">
+    <button type="button" class="gen-tab" data-bill-tab="grid">Receipt Photos → A4 PDF Grid</button>
+    <button type="button" class="gen-tab" data-bill-tab="extract">PDF Bank Statement → CSV / Excel</button>
+  </div>
+
+  <!-- Mode 1: Receipt & Bill Photos to A4 PDF -->
+  <div data-bill-panel="grid">
+    <div class="row g-3 mb-3">
+      <div class="col-md-7">
+        <label class="form-label small fw-bold" for="billGridTitle">Expense Sheet Header Title</label>
+        <input type="text" class="form-control" id="billGridTitle" value="Monthly Reimbursement Bills — Dec 2026">
+      </div>
+      <div class="col-md-5">
+        <label class="form-label small fw-bold" for="billGridLayout">Bills Per A4 Page</label>
+        <select class="form-select" id="billGridLayout">
+          <option value="1">1-Up (Full A4 Page per Bill)</option>
+          <option value="2" selected>2-Up (2 Bills per A4 Sheet)</option>
+          <option value="4">4-Up (4 Thermal Receipts per A4 Sheet)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="upload-box mb-3" id="billGridDrop">
+      <div class="upload-icon mb-2">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>
+        </svg>
+      </div>
+      <h3 class="h5 fw-bold mb-1">Drop multiple receipt or utility bill photos</h3>
+      <p class="small text-secondary mb-0">Supports JPG, PNG, WebP · Automatically arranged cleanly on A4 pages.</p>
+      <input type="file" id="billGridInput" accept="image/jpeg,image/png,image/webp" multiple hidden>
+    </div>
+
+    <div id="billGridList" class="d-grid gap-2 mb-3"></div>
+    <p class="small text-secondary font-mono" id="billGridStatus"></p>
+
+    <button type="button" class="btn btn-primary btn-lg w-100" id="billGridExportBtn" disabled>
+      Download Combined A4 Bills PDF
+    </button>
+  </div>
+
+  <!-- Mode 2: Bank Statement / Invoice PDF to CSV/Excel -->
+  <div data-bill-panel="extract" hidden>
+    <div class="upload-box mb-3" id="stmtDropzone">
+      <div class="upload-icon mb-2">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M8 13h8M8 17h8M10 9H8"/>
+        </svg>
+      </div>
+      <h3 class="h5 fw-bold mb-1">Open Digital PDF Bank Statement or Invoice Locally</h3>
+      <p class="small text-secondary mb-0">Extracts aligned transaction rows into clean CSV / Excel without uploading financial files.</p>
+      <input type="file" id="stmtFileInput" accept="application/pdf,.pdf" hidden>
+    </div>
+
+    <p class="small text-secondary font-mono mb-3" id="stmtStatus"></p>
+
+    <div id="stmtTableWrap" hidden class="mb-3">
+      <div class="table-responsive rounded-3" style="max-height: 360px; border: 1px solid var(--border-color);">
+        <table class="table table-sm table-striped mb-0 small font-mono">
+          <tbody id="stmtTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="d-flex gap-2 flex-wrap">
+      <button type="button" class="btn btn-primary btn-lg flex-grow-1" id="stmtDownloadCsvBtn" disabled>
+        Download Clean CSV
+      </button>
+      <button type="button" class="btn btn-ghost btn-lg flex-grow-1" id="stmtDownloadXlsBtn" disabled>
+        Download Excel (.xls)
+      </button>
+    </div>
+  </div>
+</div>

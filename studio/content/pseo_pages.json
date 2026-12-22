@@ -1,0 +1,520 @@
+{
+  "schema_version": "1.0",
+  "description": "Programmatic SEO landing pages for iDownloadPDF Zero-Upload Document Studio. Drop additional *.json files in studio/content/pages/ to publish hundreds more automatically.",
+  "pages": [
+    {
+      "slug": "compress-pdf-to-100kb-for-ssc",
+      "tool_type": "compress",
+      "title": "Compress PDF to 100KB for SSC Exam Application — 100% Local | iDownloadPDF",
+      "h1": "Compress PDF to 100KB for SSC Exam",
+      "meta_description": "Shrink certificates, marksheets and ID proofs strictly under 100KB for SSC CGL, CHSL and MTS portals right inside your browser with zero file uploads.",
+      "eyebrow": "SSC Portal Preset · 100 KB Max",
+      "lead": "Automatically tune DPI and image compression in your browser until your marksheet or caste certificate lands safely under 100 KB — without uploading personal documents to any server.",
+      "badge_text": "100 KB · SSC",
+      "featured": true,
+      "keywords": ["compress pdf to 100kb for ssc", "ssc pdf size reducer", "compress pdf under 100kb"],
+      "preset": { "target_kb": 100, "portal": "SSC Exam Portal" },
+      "guidelines": [
+        "Most SSC document upload fields enforce a strict 100 KB ceiling with legible text.",
+        "Always check signature and registration number readability in the preview before submitting.",
+        "Processed 100% on your device — zero copies leave your browser."
+      ],
+      "steps": [
+        "Drop your scanned PDF marksheet or certificate into the local dropzone.",
+        "Keep the pre-selected 100 KB target (or fine-tune between 50 KB and 200 KB).",
+        "Click Compress Locally and download your portal-ready PDF in seconds."
+      ],
+      "faqs": [
+        { "q": "Does my SSC certificate get uploaded to a server?", "a": "No. iDownloadPDF runs the compression loop entirely inside your browser memory using PDF.js and pdf-lib, so 0 bytes of your document leave your device." },
+        { "q": "What if my PDF has multiple high-resolution pages?", "a": "Our binary-search compressor automatically balances page resolution and JPEG quality across all pages to hit strictly under 100 KB while preserving text legibility." }
+      ]
+    },
+    {
+      "slug": "compress-pdf-to-200kb-for-passport",
+      "tool_type": "compress",
+      "title": "Compress PDF Under 200KB for Passport & Visa Upload | iDownloadPDF",
+      "h1": "Compress PDF Under 200KB for Passport",
+      "meta_description": "Resize address proof, birth certificate and passport scans under 200KB locally in your browser for Passport Seva and visa portals.",
+      "eyebrow": "Passport & Visa Preset · 200 KB Max",
+      "lead": "Prepare crystal-clear address proofs, annexures and supporting documents strictly under 200 KB for Passport Seva, VFS Global and embassy upload portals.",
+      "badge_text": "200 KB · Passport",
+      "featured": true,
+      "keywords": ["compress pdf under 200kb for passport", "passport seva pdf size", "visa pdf compressor"],
+      "preset": { "target_kb": 200, "portal": "Passport & Visa Portal" },
+      "guidelines": [
+        "Passport Seva and embassy portals commonly cap supporting PDFs at 200 KB.",
+        "Keep colour scans crisp so stamps, watermarks and photo IDs remain clearly verifiable.",
+        "Zero-upload local processing keeps sensitive passport data strictly private."
+      ],
+      "steps": [
+        "Select your passport or address proof PDF from your phone or computer.",
+        "Confirm the 200 KB preset target.",
+        "Preview the compressed page clarity and download instantly."
+      ],
+      "faqs": [
+        { "q": "Will photos and official stamps remain clear under 200KB?", "a": "Yes. At 200 KB our adaptive quality loop preserves sharp typography and readable official seals." },
+        { "q": "Is it safe to compress passport scans here?", "a": "Yes — everything executes locally inside your own browser tab with zero server transmission." }
+      ]
+    },
+    {
+      "slug": "compress-pdf-to-50kb-for-ibps",
+      "tool_type": "compress",
+      "title": "Compress PDF to 50KB Online for IBPS & Banking Exams | iDownloadPDF",
+      "h1": "Resize PDF Strictly Under 50KB",
+      "meta_description": "Hit strict 50KB PDF limits for IBPS, SBI PO, declarations and single-page forms without uploading files to unknown servers.",
+      "eyebrow": "Ultra-Compact Preset · 50 KB Max",
+      "lead": "Built for strict banking, government and scholarship portals that reject any PDF over 50 KB. Compresses locally with real-time byte targeting.",
+      "badge_text": "50 KB · IBPS",
+      "featured": false,
+      "keywords": ["compress pdf to 50kb", "resize pdf to 50kb", "ibps pdf compressor"],
+      "preset": { "target_kb": 50, "portal": "IBPS / Banking Portal" },
+      "guidelines": [
+        "Best suited for 1–2 page handwritten declarations, signatures or single certificates.",
+        "Automatically reduces image DPI step-by-step to stay strictly under 50 KB.",
+        "Inspect the instant preview before uploading to your exam dashboard."
+      ],
+      "steps": [
+        "Drop your 1-page scan or declaration PDF.",
+        "Target is pre-locked to 50 KB.",
+        "Run local compression and save the compact PDF."
+      ],
+      "faqs": [
+        { "q": "Can a multi-page photo scan fit inside 50KB?", "a": "1 to 2 pages compress cleanly under 50 KB. For 5+ pages, consider splitting pages first using All Tools → Split PDF." }
+      ]
+    },
+    {
+      "slug": "compress-pdf-to-100kb-for-epfo",
+      "tool_type": "compress",
+      "title": "Compress PDF to 100KB for EPFO Claim & Passbook Upload | iDownloadPDF",
+      "h1": "Compress PDF to 100KB for EPFO Portal",
+      "meta_description": "Compress cancelled cheque, bank passbook and Form 15G PDFs under 100KB locally in your browser for EPFO UAN member portal.",
+      "eyebrow": "EPFO UAN Preset · 100 KB Max",
+      "lead": "Shrink Form 15G, cancelled cheques and passbook copies under 100 KB for hassle-free EPFO claim submission — your financial documents never touch a server.",
+      "badge_text": "100 KB · EPFO",
+      "featured": true,
+      "keywords": ["compress pdf to 100kb for epfo", "epfo form 15g 100kb", "pf claim pdf reducer"],
+      "preset": { "target_kb": 100, "portal": "EPFO Member Portal" },
+      "guidelines": [
+        "EPFO UAN claims require legible IFSC code, account number and account holder name.",
+        "Zero-upload browser processing ensures your bank passbook and PAN stay on your device.",
+        "Works smoothly on mobile Chrome, Safari and desktop browsers."
+      ],
+      "steps": [
+        "Select your Form 15G or bank passbook PDF.",
+        "Keep the 100 KB EPFO preset active.",
+        "Download the verified under-100 KB PDF and upload to EPFO."
+      ],
+      "faqs": [
+        { "q": "Are my bank passbook and UAN details uploaded?", "a": "Never. The entire PDF compression happens inside your browser with zero server storage." }
+      ]
+    },
+    {
+      "slug": "compress-pdf-to-300kb-for-upsc",
+      "tool_type": "compress",
+      "title": "Compress PDF Under 300KB for UPSC OTR & DAF | iDownloadPDF",
+      "h1": "Compress PDF to 300KB for UPSC Portal",
+      "meta_description": "Meet UPSC OTR and DAF exact PDF size requirements (20KB–300KB) privately in your browser.",
+      "eyebrow": "UPSC OTR / DAF Preset · 300 KB Max",
+      "lead": "Format degree certificates, ID proofs and DAF annexures cleanly under 300 KB for UPSC One-Time Registration and Mains uploads.",
+      "badge_text": "300 KB · UPSC",
+      "featured": false,
+      "keywords": ["compress pdf to 300kb for upsc", "upsc daf pdf size", "upsc pdf compressor"],
+      "preset": { "target_kb": 300, "portal": "UPSC OTR / DAF" },
+      "guidelines": [
+        "UPSC DAF commonly accepts PDFs between 20 KB and 300 KB.",
+        "High enough budget at 300 KB to retain razor-sharp multi-page clarity.",
+        "Zero watermarks and standard PDF 1.7 compatibility."
+      ],
+      "steps": [
+        "Upload your PDF locally (stays in browser).",
+        "Confirm 300 KB preset or adjust slider.",
+        "Download your clean UPSC-ready PDF."
+      ],
+      "faqs": [
+        { "q": "Does UPSC accept PDFs generated by iDownloadPDF?", "a": "Yes, every output is a standard, unencrypted PDF without watermarks or non-standard fonts." }
+      ]
+    },
+    {
+      "slug": "compress-pdf-to-150kb-for-university",
+      "tool_type": "compress",
+      "title": "Compress PDF to 150KB for University & Scholarship Portals | iDownloadPDF",
+      "h1": "Compress PDF to 150KB for Admissions",
+      "meta_description": "Compress academic transcripts, income certificates and admission PDFs under 150KB directly in your browser.",
+      "eyebrow": "Admissions Preset · 150 KB Max",
+      "lead": "Shrink transcripts, domicile certificates and scholarship PDFs cleanly under 150 KB so admission forms accept them on the first try.",
+      "badge_text": "150 KB · Edu",
+      "featured": false,
+      "keywords": ["compress pdf to 150kb", "university portal pdf compressor", "scholarship pdf 150kb"],
+      "preset": { "target_kb": 150, "portal": "University / Scholarship Portal" },
+      "guidelines": [
+        "Ideal sweet spot for 1–3 page academic transcripts and marksheets.",
+        "Works offline once loaded — great for college labs and low-bandwidth connections."
+      ],
+      "steps": [
+        "Drop your transcript or certificate PDF.",
+        "Keep 150 KB target selected.",
+        "Compress locally and download immediately."
+      ],
+      "faqs": [
+        { "q": "Is there any watermark added to my marksheet?", "a": "Never. All iDownloadPDF downloads are 100% watermark-free." }
+      ]
+    },
+    {
+      "slug": "compress-pdf-to-500kb-for-job-portal",
+      "tool_type": "compress",
+      "title": "Compress Resume & Portfolio PDF Under 500KB | iDownloadPDF",
+      "h1": "Compress PDF Under 500KB for Job Portals",
+      "meta_description": "Keep visual resumes, work portfolios and offer letters crisp and under 500KB for LinkedIn, Workday, Naukri and ATS portals.",
+      "eyebrow": "Career & ATS Preset · 500 KB Max",
+      "lead": "Reduce heavy Canva or Figma resume PDFs from 8 MB down to a crisp sub-500 KB file that uploads instantaneously to Workday, Greenhouse and LinkedIn.",
+      "badge_text": "500 KB · Jobs",
+      "featured": false,
+      "keywords": ["compress resume pdf under 500kb", "shrink portfolio pdf", "compress pdf 500kb"],
+      "preset": { "target_kb": 500, "portal": "Job & ATS Portals" },
+      "guidelines": [
+        "Maintains high DPI at 500 KB so typography and portfolio thumbnails stay razor-sharp.",
+        "Your personal phone number, address and career history never leave your browser."
+      ],
+      "steps": [
+        "Drop your oversized resume or portfolio PDF.",
+        "Keep 500 KB selected.",
+        "Download your fast-loading PDF."
+      ],
+      "faqs": [
+        { "q": "Why are Canva resume PDFs so large?", "a": "Design tools embed uncompressed bitmap assets and full font subsets. Our local compressor optimizes pages cleanly under 500 KB." }
+      ]
+    },
+    {
+      "slug": "compress-pdf-to-200kb-for-pan-card",
+      "tool_type": "compress",
+      "title": "Compress PDF Under 200KB for NSDL / UTIITSL PAN Card | iDownloadPDF",
+      "h1": "Compress PDF Under 200KB for PAN Portal",
+      "meta_description": "Resize identity and address proof PDFs under 200KB for NSDL Protean and UTIITSL PAN card applications locally.",
+      "eyebrow": "PAN Portal Preset · 200 KB Max",
+      "lead": "Hit exact NSDL & UTIITSL 200 KB document upload constraints locally in your browser without exposing sensitive KYC scans.",
+      "badge_text": "200 KB · PAN",
+      "featured": false,
+      "keywords": ["compress pdf under 200kb for pan card", "nsdl pdf size 200kb", "utiitsl pdf compressor"],
+      "preset": { "target_kb": 200, "portal": "NSDL / UTIITSL PAN" },
+      "guidelines": [
+        "NSDL Protean requires supporting PDFs to stay strictly under 200 KB (or 300 KB for combined sets).",
+        "Keep text sharp and avoid password-protected uploads."
+      ],
+      "steps": [
+        "Choose your KYC PDF file.",
+        "Target is pre-configured to 200 KB.",
+        "Compress in-browser and download."
+      ],
+      "faqs": [
+        { "q": "Can I also mask my Aadhaar before compressing?", "a": "Yes! Use our KYC Redactor tab first to mask digits, then run the 200 KB compressor." }
+      ]
+    },
+    {
+      "slug": "mask-aadhaar-number-in-pdf",
+      "tool_type": "redact",
+      "title": "Mask Aadhaar Number in PDF Online (Zero Upload, 100% Local) | iDownloadPDF",
+      "h1": "Mask Aadhaar Number in PDF Privately",
+      "meta_description": "Auto-detect 12-digit Aadhaar numbers in any PDF, mask the first 8 digits or blackout completely, and flatten the page locally in your browser.",
+      "eyebrow": "KYC Privacy Shield · Zero Upload",
+      "lead": "Automatically locate 12-digit Aadhaar numbers inside your PDF and permanently flatten blackout boxes directly on your device so hidden digits can never be copied or extracted.",
+      "badge_text": "Mask Aadhaar",
+      "featured": true,
+      "keywords": ["mask aadhaar number in pdf online", "hide aadhaar in pdf", "blur aadhaar pdf locally"],
+      "preset": { "mode": "aadhaar", "auto_patterns": ["aadhaar"] },
+      "guidelines": [
+        "Ideal before sharing ID proof with hotels, landlords, SIM vendors or rental verification portals.",
+        "Pages are flattened to rasterized PDFs — underlying text layers are permanently removed.",
+        "Zero bytes ever leave your computer or phone."
+      ],
+      "steps": [
+        "Open your Aadhaar PDF locally in the browser canvas.",
+        "Click Auto-Detect PII (Aadhaar pre-selected) or drag custom blackout boxes over the first 8 digits / QR code.",
+        "Export a permanently flattened, uncopyable Masked PDF."
+      ],
+      "faqs": [
+        { "q": "Can someone remove the black box and copy my Aadhaar number?", "a": "No. Unlike simple PDF annotation tools, iDownloadPDF flattens every page into an image-backed PDF so the original text characters no longer exist in the file." },
+        { "q": "Does iDownloadPDF see or log my Aadhaar PDF?", "a": "Never. Rendering, pattern detection and PDF flattening run 100% client-side inside your browser." }
+      ]
+    },
+    {
+      "slug": "redact-pan-card-pdf-online",
+      "tool_type": "redact",
+      "title": "Blackout PAN Number in PDF Without Uploading | iDownloadPDF",
+      "h1": "Redact PAN & Sensitive KYC Info in PDF",
+      "meta_description": "Detect and permanently blackout 10-character PAN numbers, birth dates and signatures in PDFs 100% inside your browser.",
+      "eyebrow": "PAN Privacy Shield · Zero Upload",
+      "lead": "Automatically highlight 10-character PAN identifiers (`ABCDE1234F`) across multi-page contracts, Form 16 or KYC packets and flatten them irreversibly.",
+      "badge_text": "Redact PAN",
+      "featured": false,
+      "keywords": ["redact pan card pdf", "blackout pan number in pdf", "hide pan in pdf offline"],
+      "preset": { "mode": "pan", "auto_patterns": ["pan"] },
+      "guidelines": [
+        "Matches standard 10-character alphanumeric PAN format automatically.",
+        "Draw extra manual boxes over photos, signatures or residential addresses.",
+        "Exports a permanently flattened PDF with zero recoverable text."
+      ],
+      "steps": [
+        "Load your PDF document locally.",
+        "Run Auto-Detect PAN or draw manual redaction boxes.",
+        "Download the securely flattened PDF."
+      ],
+      "faqs": [
+        { "q": "Does this work on multi-page Form 16 or tax returns?", "a": "Yes! Navigate page-by-page or click Auto-Scan All Pages to detect every occurrence at once." }
+      ]
+    },
+    {
+      "slug": "hide-bank-account-number-in-statement-pdf",
+      "tool_type": "redact",
+      "title": "Hide Bank Account Number & Phone in PDF Statement Locally | iDownloadPDF",
+      "h1": "Blackout Bank Account & Sensitive Financial Info",
+      "meta_description": "Safely hide bank account numbers, phone numbers and addresses on bank statements before sharing proof of address or income.",
+      "eyebrow": "Financial Redactor · Zero Upload",
+      "lead": "Need to share a bank statement solely as address proof or salary proof? Blackout account numbers, balances and personal contact lines locally in seconds.",
+      "badge_text": "Bank Privacy",
+      "featured": true,
+      "keywords": ["hide bank account number in pdf", "redact bank statement pdf", "blackout pdf without uploading"],
+      "preset": { "mode": "bank", "auto_patterns": ["bank", "phone", "email"] },
+      "guidelines": [
+        "Auto-detects long account digits, phone numbers and email addresses.",
+        "Drag custom blackout rectangles over closing balances or private transactions.",
+        "Zero server upload — sensitive banking files never leave your browser."
+      ],
+      "steps": [
+        "Drop your bank statement PDF into the local canvas.",
+        "Enable Auto-Detect Bank & Phone or draw blackout boxes over balances.",
+        "Download the permanently flattened proof-of-address PDF."
+      ],
+      "faqs": [
+        { "q": "Can I blur instead of solid black?", "a": "Yes! Switch between Solid Blackout, Frosted Blur and [REDACTED] Stamp styles before exporting." }
+      ]
+    },
+    {
+      "slug": "blackout-sensitive-text-in-pdf-offline",
+      "tool_type": "redact",
+      "title": "Blackout Sensitive Text in PDF Without Uploading | iDownloadPDF",
+      "h1": "Blackout Any Text or Keyword in PDF Locally",
+      "meta_description": "Search and blackout custom names, SSNs, addresses or confidential clauses in any PDF locally in your browser with permanent flattening.",
+      "eyebrow": "Custom Keyword Redactor",
+      "lead": "Type any name, SSN, client code or confidential keyword and blackout every match across all pages — then flatten to a clean uncopyable PDF.",
+      "badge_text": "Custom Redact",
+      "featured": false,
+      "keywords": ["blackout sensitive text in pdf without uploading", "redact pdf offline", "permanent pdf redaction"],
+      "preset": { "mode": "custom", "auto_patterns": ["phone", "email"] },
+      "guidelines": [
+        "Supports exact keyword search plus one-click Aadhaar, PAN, phone, email and card masks.",
+        "Undo individual boxes or clear a page anytime before export."
+      ],
+      "steps": [
+        "Drop your PDF document.",
+        "Enter custom words to blackout or draw boxes directly with your mouse/finger.",
+        "Click Export Flattened PDF."
+      ],
+      "faqs": [
+        { "q": "Why is flattening required for true PDF redaction?", "a": "Drawing a black shape on top of text in a basic editor still leaves the text selectable underneath. Flattening converts each page to pixels so hidden data is gone forever." }
+      ]
+    },
+    {
+      "slug": "hra-rent-receipt-generator-pdf",
+      "tool_type": "generator",
+      "title": "Free HRA Rent Receipt PDF Generator (Monthly & Quarterly) | iDownloadPDF",
+      "h1": "HRA Rent Receipt PDF Generator",
+      "meta_description": "Create clean, tax-ready HRA rent receipts with landlord PAN, revenue stamp box and instant vector PDF download — 100% free in your browser.",
+      "eyebrow": "Tax & Payroll Generator · Instant PDF",
+      "lead": "Generate crisp, HR-accepted HRA rent receipts for income tax exemption in 30 seconds. Includes landlord PAN field, revenue stamp placeholder and multi-month batch support.",
+      "badge_text": "HRA Receipt",
+      "featured": true,
+      "keywords": ["hra rent receipt pdf generator", "free rent receipt pdf", "house rent receipt maker"],
+      "preset": { "template": "hra" },
+      "guidelines": [
+        "Include Landlord PAN when annual rent exceeds ₹1,00,000 for HRA tax claims.",
+        "Affix a ₹1 revenue stamp on printed receipts if cash rent exceeds ₹5,000 per receipt.",
+        "Generates clean vector PDF locally — no personal salary or address data is stored."
+      ],
+      "steps": [
+        "Enter tenant name, landlord name, property address and monthly rent amount.",
+        "Select receipt period and optional landlord PAN.",
+        "Preview live on the right and click Download Vector PDF."
+      ],
+      "faqs": [
+        { "q": "Do HR and payroll teams accept this HRA rent receipt format?", "a": "Yes. It includes every statutory field required by corporate payroll portals: receipt number, date, period, full address, landlord name, PAN and signature block." }
+      ]
+    },
+    {
+      "slug": "freelance-invoice-pdf-maker",
+      "tool_type": "generator",
+      "title": "Free Freelance & GST Invoice PDF Maker (No Watermark) | iDownloadPDF",
+      "h1": "Freelance & Business Invoice PDF Maker",
+      "meta_description": "Build polished freelance, consulting and GST invoices with automatic tax totals, multi-currency support and instant vector PDF download.",
+      "eyebrow": "Billing Studio · Vector PDF",
+      "lead": "Create agency-grade freelance invoices in INR, USD, EUR or GBP with itemized lines, automatic GST/VAT calculation, UPI/bank notes and instant PDF download.",
+      "badge_text": "Invoice PDF",
+      "featured": true,
+      "keywords": ["freelance invoice pdf maker", "free gst invoice pdf generator", "simple invoice pdf"],
+      "preset": { "template": "invoice" },
+      "guidelines": [
+        "Supports dynamic line items, tax/GST percentage and automatic grand total calculation.",
+        "Zero branding watermarks and zero account signup required."
+      ],
+      "steps": [
+        "Fill in your studio/freelancer details and client billing address.",
+        "Add line items, rates and applicable tax percentage.",
+        "Download your sharp vector invoice PDF immediately."
+      ],
+      "faqs": [
+        { "q": "Can I switch currency between INR (₹) and USD ($)?", "a": "Yes! Pick INR, USD, EUR or GBP from the currency dropdown and totals update live." }
+      ]
+    },
+    {
+      "slug": "resignation-letter-pdf-generator",
+      "tool_type": "generator",
+      "title": "Simple Resignation Letter PDF Generator (Formal & Grateful) | iDownloadPDF",
+      "h1": "Formal Resignation Letter PDF Generator",
+      "meta_description": "Write and download a clean, HR-ready formal resignation letter PDF with notice period and last working day in under 1 minute.",
+      "eyebrow": "Career Document · Instant PDF",
+      "lead": "Choose from Formal, Grateful or Short & Direct templates, fill in your role and last working day, and export a professionally typeset PDF letter immediately.",
+      "badge_text": "Resignation",
+      "featured": false,
+      "keywords": ["simple resignation letter pdf", "resignation letter generator pdf", "formal resignation pdf"],
+      "preset": { "template": "resignation" },
+      "guidelines": [
+        "Clearly states resignation date, notice period and final working day.",
+        "Clean executive typography ready for HR email attachment or print."
+      ],
+      "steps": [
+        "Enter your name, job title, manager name and final working day.",
+        "Choose Formal, Grateful or Concise tone.",
+        "Download your formatted PDF letter."
+      ],
+      "faqs": [
+        { "q": "Is my resignation letter saved anywhere?", "a": "No. The document is assembled inside your browser tab and never leaves your device." }
+      ]
+    },
+    {
+      "slug": "medical-leave-application-pdf",
+      "tool_type": "generator",
+      "title": "Medical & Casual Leave Application PDF Generator | iDownloadPDF",
+      "h1": "Leave Application PDF Generator",
+      "meta_description": "Generate clean medical, sick or casual leave application PDFs for office HR, school or college submission in seconds.",
+      "eyebrow": "HR & Academic Form · Instant PDF",
+      "lead": "Format a crisp medical or personal leave application for your manager, HR department or college principal and download a ready-to-send PDF.",
+      "badge_text": "Leave Form",
+      "featured": false,
+      "keywords": ["medical leave application pdf generator", "sick leave letter pdf", "office leave application pdf"],
+      "preset": { "template": "leave" },
+      "guidelines": [
+        "Works for both corporate employees and college/school students.",
+        "Includes leave dates, total days, reason and emergency contact."
+      ],
+      "steps": [
+        "Pick Employee or Student mode and fill in dates and reason.",
+        "Review the live A4 preview.",
+        "Click Download PDF."
+      ],
+      "faqs": [
+        { "q": "Can I use this for college medical leave?", "a": "Yes — select Student mode to include roll number / department fields." }
+      ]
+    },
+    {
+      "slug": "exam-revision-cheat-sheet-pdf",
+      "tool_type": "generator",
+      "title": "1-Page Exam Revision Cheat-Sheet & Study Notes PDF Formatter | iDownloadPDF",
+      "h1": "Exam Revision Cheat-Sheet PDF Formatter",
+      "meta_description": "Paste messy lecture notes or bullet points and instantly format them into a clean, printable 1-page revision PDF right in your browser.",
+      "eyebrow": "Student Studio · Instant PDF",
+      "lead": "Turn raw lecture bullets, formulas and key definitions into a structured, print-friendly study revision sheet PDF — zero API fees, 100% browser-side.",
+      "badge_text": "Study Sheet",
+      "featured": true,
+      "keywords": ["exam cheat sheet pdf maker", "study notes to pdf formatter", "revision sheet pdf generator"],
+      "preset": { "template": "revision" },
+      "guidelines": [
+        "Use `## Heading` for topic sections and `- point` for bullet items.",
+        "Clean high-contrast typography designed for rapid exam recall and crisp printing."
+      ],
+      "steps": [
+        "Enter subject title and paste your key formulas, definitions or lecture notes.",
+        "See your structured revision layout preview live.",
+        "Download a crisp printable A4 PDF."
+      ],
+      "faqs": [
+        { "q": "Does this require an AI subscription?", "a": "No! Our v1 deterministic formatter runs 100% locally in your browser with zero API limits." }
+      ]
+    },
+    {
+      "slug": "combine-utility-bills-into-one-pdf",
+      "tool_type": "bills",
+      "title": "Combine Multiple Utility Bills & Receipts into One A4 PDF | iDownloadPDF",
+      "h1": "Combine Multiple Bills into One A4 PDF",
+      "meta_description": "Arrange electricity, broadband, travel and meal receipt photos into a clean 1-up, 2-up or 4-up A4 reimbursement PDF locally.",
+      "eyebrow": "Expense & Bill Studio · Zero Upload",
+      "lead": "Drop messy phone photos of fuel, internet, hotel and food receipts — arrange them cleanly onto A4 sheets (1, 2 or 4 receipts per page) and export one reimbursement-ready PDF.",
+      "badge_text": "Bills → PDF",
+      "featured": true,
+      "keywords": ["combine multiple utility bills into one pdf", "receipt photos to a4 pdf", "expense bill merger pdf"],
+      "preset": { "tab": "grid", "layout": "2" },
+      "guidelines": [
+        "Supports JPG, PNG and WebP receipt photos directly from your camera roll.",
+        "Choose 1-per-page, 2-per-page or 4-per-page A4 grid with custom header title.",
+        "Zero server upload keeps financial receipts private."
+      ],
+      "steps": [
+        "Drop or select multiple bill/receipt images.",
+        "Choose A4 grid layout (1-up, 2-up or 4-up) and optional claim title.",
+        "Export a single organized reimbursement PDF."
+      ],
+      "faqs": [
+        { "q": "Can I compress the merged bill PDF under 200KB afterward?", "a": "Yes! Run the exported file through our Exact-KB Compressor tab if your finance portal has a strict KB limit." }
+      ]
+    },
+    {
+      "slug": "bank-statement-pdf-to-csv-excel",
+      "tool_type": "bills",
+      "title": "Bank Statement & Invoice PDF to CSV / Excel Extractor (Local) | iDownloadPDF",
+      "h1": "Extract PDF Bank Statements to CSV & Excel",
+      "meta_description": "Convert text-based PDF bank statements, credit card bills and utility tables into clean CSV / Excel spreadsheets privately in your browser.",
+      "eyebrow": "Table Extractor · Zero Upload",
+      "lead": "Extract transaction rows and numeric columns from text-based bank statements or invoices using browser-side coordinate clustering — download clean CSV/Excel without uploading financial data.",
+      "badge_text": "PDF → CSV",
+      "featured": true,
+      "keywords": ["bank statement pdf to excel converter", "extract pdf table to csv locally", "hdfc sbi statement pdf to csv"],
+      "preset": { "tab": "extract" },
+      "guidelines": [
+        "Works best on digital (text-selectable) bank statements from HDFC, SBI, ICICI, Axis, Chase, Revolut, etc.",
+        "Preview and edit detected rows right in the browser before downloading `.csv` or Excel.",
+        "Zero bytes uploaded — your financial history never leaves your computer."
+      ],
+      "steps": [
+        "Open your text-based PDF bank statement or bill locally.",
+        "Adjust row grouping sensitivity if needed and inspect the live table preview.",
+        "Download clean CSV or Excel-compatible spreadsheet immediately."
+      ],
+      "faqs": [
+        { "q": "What if my bank statement is a scanned photo instead of digital text?", "a": "Digital statements work immediately in v1. Scanned photo OCR extraction is scheduled for our upcoming Phase 2 AI Document Studio update." }
+      ]
+    },
+    {
+      "slug": "convert-receipt-photos-to-a4-pdf",
+      "tool_type": "bills",
+      "title": "Convert Receipt Photos to Clean A4 PDF Grid Online | iDownloadPDF",
+      "h1": "Convert Receipt Photos to A4 PDF",
+      "meta_description": "Turn multiple smartphone receipt photos into a neat, multi-up A4 PDF for corporate expense claims or accounting — 100% client-side.",
+      "eyebrow": "Receipt Grid Formatter",
+      "lead": "Stop sending finance teams 14 separate phone screenshots. Snap your receipts into neat 2-up or 4-up A4 pages with filenames and headers in one click.",
+      "badge_text": "Receipts → A4",
+      "featured": false,
+      "keywords": ["convert receipt photos to a4 pdf", "multiple receipts on one pdf page", "reimbursement pdf maker"],
+      "preset": { "tab": "grid", "layout": "4" },
+      "guidelines": [
+        "4-up A4 layout fits four vertical thermal receipts cleanly on a single sheet.",
+        "Automatically scales and centers each photo without distorting aspect ratios."
+      ],
+      "steps": [
+        "Select your receipt photos.",
+        "Pick the 4-up grid preset.",
+        "Download your single A4 reimbursement PDF."
+      ],
+      "faqs": [
+        { "q": "How many receipt photos can I combine at once?", "a": "Because it runs in your browser, you can combine dozens of receipts smoothly into a multi-page A4 PDF." }
+      ]
+    }
+  ]
+}

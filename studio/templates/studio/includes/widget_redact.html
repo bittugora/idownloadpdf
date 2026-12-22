@@ -1,0 +1,92 @@
+{% load static %}
+<div class="studio-panel" id="kycRedactStudio"
+     data-default-mode="{{ default_mode|default:'aadhaar' }}"
+     data-pdf-worker="{% static 'js/vendor/pdfjs/pdf.worker.min.js' %}">
+
+  <div class="zero-upload-banner">
+    <span class="zero-upload-banner__left">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--brand-emerald)" stroke-width="2.4" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>Offline KYC Shield · <strong>Flattens pages so hidden text cannot be copied</strong></span>
+    </span>
+    <span class="zero-upload-banner__badge" data-studio-remaining>3 free tasks left today</span>
+  </div>
+
+  <!-- Auto-detect PII switches -->
+  <div class="mb-3">
+    <label class="form-label fw-bold mb-2">1. Select Auto-Detect PII Patterns</label>
+    <div class="d-flex flex-wrap gap-2">
+      <label class="chip chip--button">
+        <input type="checkbox" name="piiPattern" value="aadhaar" {% if default_mode == 'aadhaar' or not default_mode %}checked{% endif %}>
+        Aadhaar (12-digit)
+      </label>
+      <label class="chip chip--button">
+        <input type="checkbox" name="piiPattern" value="pan" {% if default_mode == 'pan' or default_mode == 'aadhaar' %}checked{% endif %}>
+        PAN Card
+      </label>
+      <label class="chip chip--button">
+        <input type="checkbox" name="piiPattern" value="phone" {% if default_mode == 'bank' or default_mode == 'custom' %}checked{% endif %}>
+        Phone Numbers
+      </label>
+      <label class="chip chip--button">
+        <input type="checkbox" name="piiPattern" value="email" {% if default_mode == 'bank' or default_mode == 'custom' %}checked{% endif %}>
+        Email Addresses
+      </label>
+      <label class="chip chip--button">
+        <input type="checkbox" name="piiPattern" value="bank" {% if default_mode == 'bank' %}checked{% endif %}>
+        Bank / Card Digits
+      </label>
+    </div>
+  </div>
+
+  <div class="row g-2 mb-3">
+    <div class="col-md-7">
+      <input type="text" class="form-control" id="redactCustomWord" placeholder="Optional: type any custom name, address or ID to blackout...">
+    </div>
+    <div class="col-md-5">
+      <select class="form-select" id="redactMaskStyle" aria-label="Mask style">
+        <option value="black">Solid Blackout Bar</option>
+        <option value="blur">Pixelated Mosaic Blur</option>
+        <option value="stamp">[REDACTED] Stamp</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="upload-box mb-3" id="redactDropzone">
+    <div class="upload-icon mb-2">
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12h6"/>
+      </svg>
+    </div>
+    <h3 class="h5 fw-bold mb-1">Open Aadhaar, PAN or Bank Statement PDF Locally</h3>
+    <p class="small text-secondary mb-0">Drag &amp; drop or click to inspect in browser canvas · Zero server upload.</p>
+    <input type="file" id="redactFileInput" accept="application/pdf,.pdf" hidden>
+  </div>
+
+  <div id="redactWorkspace" hidden>
+    <p class="small text-secondary mb-2" id="redactStatusText">
+      Drag directly on the PDF page to draw custom blackout rectangles.
+    </p>
+
+    <div class="redact-toolbar">
+      <button type="button" class="btn btn-primary btn-sm" id="redactAutoScanBtn">Re-Scan PII</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="redactUndoBtn">Undo Box</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="redactClearBtn">Clear Page</button>
+      <span class="badge rounded-pill text-bg-dark font-mono ms-auto" id="redactMatchCount">0 boxes</span>
+      <div class="btn-group btn-group-sm">
+        <button type="button" class="btn btn-ghost btn-sm" id="redactPrevPage">← Prev</button>
+        <span class="px-2 align-self-center font-mono small" id="redactPageInfo">Page 1 / 1</span>
+        <button type="button" class="btn btn-ghost btn-sm" id="redactNextPage">Next →</button>
+      </div>
+    </div>
+
+    <div class="redact-canvas-stage mb-4">
+      <div class="redact-canvas-wrap">
+        <canvas id="redactCanvas"></canvas>
+      </div>
+    </div>
+
+    <button type="button" class="btn btn-primary btn-lg w-100" id="redactExportBtn">
+      Export Flattened Redacted PDF
+    </button>
+  </div>
+</div>

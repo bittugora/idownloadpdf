@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}{{ meta.title }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <header class="page-head" data-reveal="up">
+    <span class="eyebrow">2-Phase Architecture Roadmap</span>
+    <h1>v1 Zero-API Local Launch → <span class="gradient-text">v2 AI Document Studio</span></h1>
+    <p class="page-deck">
+      Built for ultra-fast performance and near-zero server load: v1 runs 100% deterministic PDF tools inside your browser,
+      and Phase 2 introduces multimodal AI OCR &amp; smart document synthesis backed by rewarded-ad unlocks.
+    </p>
+  </header>
+
+  <div class="bento-grid mb-5">
+    <div class="bento-card spotlight-card" data-reveal="up">
+      <div class="bento-card__top">
+        <span class="bento-card__icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 13 4 4L19 7"/></svg>
+        </span>
+        <span class="bento-card__pill" style="color:var(--brand-emerald); border-color:var(--brand-emerald);">LIVE NOW · V1</span>
+      </div>
+      <h3>Phase 1: 100% Zero-API Browser Studio</h3>
+      <p>Zero ongoing LLM token costs, instant Core Web Vitals, and complete on-device privacy for daily documents:</p>
+      <ul class="small text-secondary ps-3 mb-4" style="display:grid; gap:0.45rem;">
+        <li><strong>Exact-KB PDF Compressor</strong> (50KB / 100KB / 200KB / 500KB binary-search engine)</li>
+        <li><strong>Privacy &amp; KYC Redactor</strong> (Aadhaar, PAN, phone, email + flattened uncopyable export)</li>
+        <li><strong>Instant Form-to-PDF Generators</strong> (HRA Rent Receipt, GST Invoice, Letters, Study Sheet)</li>
+        <li><strong>Bill A4 Grid &amp; Digital Statement CSV Extractor</strong> + <strong>All 60+ Classic Tools</strong></li>
+      </ul>
+      <a class="btn btn-primary btn-sm align-self-start" href="{% url 'studio:compress' %}">Try v1 Studio Now →</a>
+    </div>
+
+    <div class="bento-card spotlight-card" data-reveal="up" data-reveal-delay="120">
+      <div class="bento-card__top">
+        <span class="bento-card__icon bento-card__icon--cobalt" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>
+        </span>
+        <span class="bento-card__pill">NEXT MAJOR UPDATE · V2</span>
+      </div>
+      <h3>Phase 2: AI OCR &amp; Smart Document Studio</h3>
+      <p>Powered by a lightweight backend proxy for multimodal models (Gemini Flash), funded via 1 rewarded ad per AI task:</p>
+      <ul class="small text-secondary ps-3 mb-4" style="display:grid; gap:0.45rem;">
+        <li><strong>Scanned Bank Statement &amp; Receipt OCR → Excel (.xlsx)</strong> with auto-categorized tax columns</li>
+        <li><strong>AI Lecture Notes &amp; Chapter PDF → 1-Page Exam Cheat-Sheet</strong> with structured diagrams &amp; formulas</li>
+        <li><strong>Smart KYC Auto-Vision Redactor</strong> for camera-scanned IDs without embedded text layers</li>
+        <li><strong>300+ Automated pSEO Portal Guides</strong> powered by drop-in JSON Content Collections</li>
+      </ul>
+      <a class="btn btn-ghost btn-sm align-self-start" href="{% url 'studio:guides' %}">Explore pSEO Guides →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

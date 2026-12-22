@@ -1,0 +1,98 @@
+{% load static %}
+<div class="studio-panel" id="exactKbStudio"
+     data-default-kb="{{ default_target_kb|default:100 }}"
+     data-pdf-worker="{% static 'js/vendor/pdfjs/pdf.worker.min.js' %}">
+
+  <div class="zero-upload-banner">
+    <span class="zero-upload-banner__left">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--brand-emerald)" stroke-width="2.4" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>100% Client-Side Engine · <strong>0 bytes uploaded</strong></span>
+    </span>
+    <span class="zero-upload-banner__badge" data-studio-remaining>3 free tasks left today</span>
+  </div>
+
+  <label class="form-label fw-bold mb-2">1. Choose Exact Target Size (KB)</label>
+  <div class="kb-preset-grid" role="group" aria-label="Portal KB presets">
+    <button type="button" class="kb-pill" data-kb-preset="50">50 KB · IBPS</button>
+    <button type="button" class="kb-pill" data-kb-preset="100">100 KB · SSC / EPFO</button>
+    <button type="button" class="kb-pill" data-kb-preset="150">150 KB · Edu</button>
+    <button type="button" class="kb-pill" data-kb-preset="200">200 KB · Passport / PAN</button>
+    <button type="button" class="kb-pill" data-kb-preset="300">300 KB · UPSC</button>
+    <button type="button" class="kb-pill" data-kb-preset="500">500 KB · Jobs</button>
+  </div>
+
+  <div class="row g-3 align-items-center mb-4">
+    <div class="col-sm-8">
+      <input type="range" class="form-range" id="kbTargetSlider" min="30" max="1000" step="10" value="{{ default_target_kb|default:100 }}" aria-label="Target KB slider">
+    </div>
+    <div class="col-sm-4">
+      <div class="input-group">
+        <input type="number" class="form-control font-mono fw-bold" id="kbTargetInput" min="20" max="5000" value="{{ default_target_kb|default:100 }}" aria-label="Exact target KB">
+        <span class="input-group-text font-mono">KB</span>
+      </div>
+    </div>
+  </div>
+
+  <label class="form-label fw-bold mb-2">2. Select PDF Locally</label>
+  <div class="upload-box mb-3" id="kbDropzone">
+    <div class="upload-icon mb-2">
+      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+      </svg>
+    </div>
+    <h3 class="h5 fw-bold mb-1">Drop your PDF here, or click to browse</h3>
+    <p class="small text-secondary mb-0">Processed directly in your browser RAM using PDF.js &amp; pdf-lib.</p>
+    <input type="file" id="kbFileInput" accept="application/pdf,.pdf" hidden>
+  </div>
+
+  <div class="alert alert-danger" id="kbErrorBox" hidden role="alert"></div>
+
+  <div id="kbFileCard" hidden class="d-flex align-items-center justify-content-between gap-3 p-3 rounded-4 mb-3"
+       style="background: var(--surface-muted); border: 1px solid var(--border-color);">
+    <div class="overflow-hidden">
+      <div class="fw-bold text-truncate" id="kbFileName">—</div>
+      <div class="small text-secondary font-mono">Original size: <strong id="kbOrigSize">—</strong></div>
+    </div>
+    <button type="button" class="btn btn-primary" id="kbCompressBtn" disabled>
+      Compress Locally
+    </button>
+  </div>
+
+  <div id="kbProgressWrap" hidden class="mb-4">
+    <div class="d-flex justify-content-between small mb-2">
+      <span id="kbProgressLabel" class="font-mono text-secondary">Initializing...</span>
+    </div>
+    <div class="progress" style="height: 10px; border-radius: 999px;">
+      <div id="kbProgressBar" class="progress-bar progress-bar-striped progress-bar-animated"
+           style="width: 0%; background: var(--gradient-primary);"></div>
+    </div>
+  </div>
+
+  <div id="kbResultCard" hidden class="mt-4 pt-3" style="border-top: 1px solid var(--border-color);">
+    <div class="result-summary-grid">
+      <div class="result-stat">
+        <span>Original Size</span>
+        <strong id="kbResOrig">—</strong>
+      </div>
+      <div class="result-stat">
+        <span>Compressed Size</span>
+        <strong class="is-saved" id="kbResNew">—</strong>
+      </div>
+      <div class="result-stat">
+        <span>Reduction</span>
+        <strong class="is-saved" id="kbResSaved">—</strong>
+      </div>
+    </div>
+    <p class="small text-secondary mb-3" id="kbResNote"></p>
+
+    <div class="mb-3 text-center">
+      <img id="kbPreviewImg" hidden alt="Compressed Page 1 Preview"
+           style="max-height: 280px; border-radius: 12px; border: 1px solid var(--border-strong); box-shadow: 0 12px 30px -18px rgba(0,0,0,0.4);">
+    </div>
+
+    <!-- Clearly separated primary download button (AdSense policy compliant) -->
+    <button type="button" class="btn btn-primary btn-lg w-100" id="kbDownloadBtn">
+      Download Compressed PDF
+    </button>
+  </div>
+</div>

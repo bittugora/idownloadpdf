@@ -13,6 +13,7 @@ from django.utils.translation import gettext_lazy as _
 from meta.views import Meta
 
 from monetization.forms import ContactForm
+from studio.pseo import featured_pseo_pages, load_pseo_pages
 from tools.catalog import POPULAR_TOOLS, TOOLS, tools_by_category
 
 logger = logging.getLogger(__name__)
@@ -31,17 +32,19 @@ def _meta(title: str, description: str, keywords=None) -> Meta:
 
 def home(request):
     meta = _meta(
-        "OpenLovePDF — Free Online PDF Tools to Merge, Split, Compress & Convert",
-        "A fast, private online PDF toolkit. Merge, split, compress and convert PDFs to "
-        "Word, Excel, PowerPoint, JPG and Markdown — free to start, one short ad per conversion "
-        "or an affordable plan from $0.25 per month.",
+        "iDownloadPDF — Zero-Upload Document & Form Studio | Free Browser PDF Tools",
+        "Compress PDFs under 50KB/100KB/200KB, auto-redact Aadhaar & PAN locally, generate "
+        "HRA rent receipts & GST invoices, combine bills and use 60+ PDF tools — 100% private in your browser.",
     )
+    pseo_pages = load_pseo_pages()
     context = {
         "meta": meta,
         "popular_tools": POPULAR_TOOLS,
         "tool_groups": tools_by_category(),
         "tool_count": len(TOOLS),
-        "page_title": "OpenLovePDF",
+        "featured_presets": featured_pseo_pages(8),
+        "pseo_count": len(pseo_pages),
+        "page_title": "iDownloadPDF",
         "hide_page_hero": True,
     }
     return render(request, "core/home.html", context)
@@ -49,16 +52,17 @@ def home(request):
 
 def tools_index(request):
     meta = _meta(
-        "All PDF tools — OpenLovePDF",
-        "Browse every OpenLovePDF tool: merge, split, compress, rotate, protect, sign, "
-        "OCR and convert PDFs to and from Word, Excel, PowerPoint, images and Markdown.",
+        "All PDF Tools — iDownloadPDF",
+        "Browse all 60+ classic iDownloadPDF tools: merge, split, compress, rotate, protect, "
+        "edit, OCR and convert PDFs to and from Word, Excel, PowerPoint, images and Markdown.",
     )
     context = {
         "meta": meta,
         "tool_groups": tools_by_category(),
         "popular_tools": POPULAR_TOOLS,
         "tool_count": len(TOOLS),
-        "page_title": "All tools",
+        "active_nav": "all_tools",
+        "page_title": "All Tools",
     }
     return render(request, "core/tools_index.html", context)
 

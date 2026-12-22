@@ -1,0 +1,34 @@
+<aside class="studio-sidebar" aria-label="Privacy details and sponsored slot">
+  <div class="sidebar-info-card">
+    <h3>Why iDownloadPDF Studio?</h3>
+    <ul>
+      <li><strong>Zero uploads:</strong> files stay strictly inside your browser tab.</li>
+      <li><strong>3 free tasks/day:</strong> watch 1 short rewarded ad for +3 more.</li>
+      <li><strong>No watermarks:</strong> clean standard PDFs accepted by all portals.</li>
+      <li><strong>Need more formats?</strong> <a href="{% url 'core:tools_index' %}">Browse All 60+ Tools</a>.</li>
+    </ul>
+  </div>
+
+  <!-- Policy-compliant wide margin ad container well away from download actions -->
+  <div class="ad-compliant-box" aria-label="Advertisement">
+    <span class="ad-compliant-box__label">Advertisement</span>
+    <div class="ad-compliant-box__slot">
+      {% if ad_client %}
+        <ins class="adsbygoogle"
+             style="display:block;width:100%;min-height:220px"
+             data-ad-client="{{ ad_client }}"
+             {% if ad_slot %}data-ad-slot="{{ ad_slot }}"{% endif %}
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+      {% else %}
+        <div>
+          <p class="fw-bold mb-1" style="color:var(--text-primary);">Ad-Supported Free Studio</p>
+          <p class="small text-secondary mb-2">
+            Non-intrusive display units sit strictly in sidebars, never crowding download buttons.
+          </p>
+          <a class="btn btn-ghost btn-sm" href="{% url 'studio:ai_roadmap' %}">Phase 2 AI Preview</a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</aside>

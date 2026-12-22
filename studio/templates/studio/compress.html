@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ meta.title }}{% endblock %}
+{% block extraheads %}
+  <script type="application/ld+json">{{ software_schema|safe }}</script>
+{% endblock %}
+
+{% block content %}
+<section class="studio-workspace">
+  <div class="container">
+    <header class="studio-header" data-reveal="up">
+      <span class="eyebrow">Client-Side Target-KB Compressor · Zero Upload</span>
+      <h1>Compress PDF to Exact <span class="gradient-text">50KB / 100KB / 200KB</span></h1>
+      <p>
+        Built for SSC, UPSC, Passport Seva, Visa, EPFO and University portals with strict KB limits.
+        Adaptive browser binary-search compression runs locally in RAM with zero server upload.
+      </p>
+    </header>
+
+    <div class="studio-shell">
+      <div data-reveal="up" data-reveal-delay="70">
+        {% include "studio/includes/widget_compress.html" %}
+
+        {% if portal_presets %}
+          <section class="mt-5" aria-labelledby="kb-presets-heading">
+            <div class="section-head">
+              <div>
+                <h2 id="kb-presets-heading">Portal-Specific KB Presets</h2>
+                <p>Jump straight to a pre-tuned workflow with official guidelines.</p>
+              </div>
+            </div>
+            <div class="preset-grid">
+              {% for item in portal_presets %}
+                <a class="preset-card spotlight-card" href="{% url 'studio:pseo_detail' item.slug %}">
+                  <div class="preset-card__meta">
+                    <span class="preset-card__badge">{{ item.badge_text }}</span>
+                    <span class="font-mono small text-muted">LOCAL</span>
+                  </div>
+                  <h3>{{ item.h1 }}</h3>
+                  <p>{{ item.lead|truncatechars:95 }}</p>
+                </a>
+              {% endfor %}
+            </div>
+          </section>
+        {% endif %}
+      </div>
+
+      {% include "studio/includes/sidebar_ad.html" %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/vendor/pdfjs/pdf.min.js' %}" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+  <script src="{% static 'js/studio-compress.js' %}?v=20261221" defer></script>
+{% endblock %}

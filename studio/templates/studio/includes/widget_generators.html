@@ -1,0 +1,256 @@
+<div class="studio-panel" id="docGeneratorsStudio" data-default-template="{{ default_template|default:'hra' }}">
+  <div class="zero-upload-banner">
+    <span class="zero-upload-banner__left">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--brand-emerald)" stroke-width="2.4" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      <span>Live Vector PDF Builder · <strong>Built locally with pdf-lib, zero watermarks</strong></span>
+    </span>
+    <span class="zero-upload-banner__badge" data-studio-remaining>3 free tasks left today</span>
+  </div>
+
+  <div class="gen-tabs" role="tablist" aria-label="Document templates">
+    <button type="button" class="gen-tab" data-gen-tab="hra">HRA Rent Receipt</button>
+    <button type="button" class="gen-tab" data-gen-tab="invoice">Freelance / GST Invoice</button>
+    <button type="button" class="gen-tab" data-gen-tab="resignation">Resignation Letter</button>
+    <button type="button" class="gen-tab" data-gen-tab="leave">Leave Application</button>
+    <button type="button" class="gen-tab" data-gen-tab="revision">Exam Cheat-Sheet</button>
+  </div>
+
+  <div class="gen-split">
+    <!-- Left: Interactive Form Panels -->
+    <div>
+      <!-- 1. HRA Rent Receipt -->
+      <div data-gen-panel="hra">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label small fw-bold" for="hraTenant">Tenant Full Name</label>
+            <input type="text" class="form-control" id="hraTenant" value="Aarav Sharma">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-bold" for="hraLandlord">Landlord Full Name</label>
+            <input type="text" class="form-control" id="hraLandlord" value="Rajesh Verma">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-bold" for="hraCurrency">Currency</label>
+            <select class="form-select" id="hraCurrency">
+              <option value="INR" selected>INR (₹)</option>
+              <option value="USD">USD ($)</option>
+              <option value="GBP">GBP (£)</option>
+              <option value="EUR">EUR (€)</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-bold" for="hraAmount">Rent Amount</label>
+            <input type="number" class="form-control" id="hraAmount" value="22000">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-bold" for="hraReceiptNo">Receipt #</label>
+            <input type="text" class="form-control" id="hraReceiptNo" value="RR-2026-04">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-bold" for="hraPeriod">Rent Period</label>
+            <input type="text" class="form-control" id="hraPeriod" value="October 2026 - December 2026">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-bold" for="hraPan">Landlord PAN (Optional)</label>
+            <input type="text" class="form-control font-mono" id="hraPan" value="ABCDE1234F">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-bold" for="hraDate">Receipt Date</label>
+            <input type="date" class="form-control" id="hraDate" value="2026-12-21">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-bold" for="hraMode">Payment Mode</label>
+            <input type="text" class="form-control" id="hraMode" value="Bank Transfer / UPI">
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-bold" for="hraAddress">Rented Property Address</label>
+            <textarea class="form-control" id="hraAddress" rows="2">Flat 402, Emerald Residency, HSR Layout Sector 2, Bengaluru 560102</textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Freelance / GST Invoice -->
+      <div data-gen-panel="invoice" hidden>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label small fw-bold" for="invFrom">Your Name / Studio</label>
+            <input type="text" class="form-control" id="invFrom" value="Studio PixelCraft">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-bold" for="invFromSub">GSTIN / Email / Phone</label>
+            <input type="text" class="form-control" id="invFromSub" value="GSTIN: 29ABCDE1234F1Z5 · billing@pixelcraft.in">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-bold" for="invNo">Invoice #</label>
+            <input type="text" class="form-control font-mono" id="invNo" value="INV-2026-104">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-bold" for="invCurrency">Currency</label>
+            <select class="form-select" id="invCurrency">
+              <option value="INR" selected>INR (₹)</option>
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="GBP">GBP (£)</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-bold" for="invTax">GST / Tax %</label>
+            <input type="number" class="form-control" id="invTax" value="18">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-bold" for="invClient">Client Name / Company</label>
+            <input type="text" class="form-control" id="invClient" value="Acme Technologies Pvt Ltd">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-bold" for="invDue">Due Terms</label>
+            <input type="text" class="form-control" id="invDue" value="Net 15 Days">
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-bold" for="invClientAddr">Client Address</label>
+            <input type="text" class="form-control" id="invClientAddr" value="100 Feet Road, Indiranagar, Bengaluru">
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-bold" for="invItems">Line Items (one per line: <code>Description | Qty | Rate</code>)</label>
+            <textarea class="form-control font-mono small" id="invItems" rows="4">UI/UX Design Sprint | 1 | 35000
+Frontend Implementation | 2 | 15000
+Performance & SEO Audit | 1 | 8000</textarea>
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-bold" for="invNotes">Bank / UPI Payment Notes</label>
+            <input type="text" class="form-control" id="invNotes" value="UPI: pixelcraft@upi · NEFT/IMPS preferred within 15 days.">
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Resignation Letter -->
+      <div data-gen-panel="resignation" hidden>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label small fw-bold" for="resName">Your Full Name</label>
+            <input type="text" class="form-control" id="resName" value="Rohan Kapoor">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-bold" for="resEmail">Your Email</label>
+            <input type="email" class="form-control" id="resEmail" value="rohan.kapoor@example.com">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-bold" for="resRole">Job Title</label>
+            <input type="text" class="form-control" id="resRole" value="Senior Product Designer">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-bold" for="resCompany">Company Name</label>
+            <input type="text" class="form-control" id="resCompany" value="TechCorp Solutions Pvt Ltd">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-bold" for="resManager">Manager / HR Name</label>
+            <input type="text" class="form-control" id="resManager" value="Priya Mehta">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-bold" for="resLastDay">Last Working Day</label>
+            <input type="date" class="form-control" id="resLastDay" value="2027-01-20">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-bold" for="resDate">Letter Date</label>
+            <input type="date" class="form-control" id="resDate" value="2026-12-21">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-bold" for="resTone">Tone</label>
+            <select class="form-select" id="resTone">
+              <option value="grateful" selected>Warm &amp; Grateful</option>
+              <option value="formal">Standard Formal</option>
+              <option value="concise">Short &amp; Direct</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Leave Application -->
+      <div data-gen-panel="leave" hidden>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label small fw-bold" for="lvName">Your Full Name</label>
+            <input type="text" class="form-control" id="lvName" value="Ananya Verma">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-bold" for="lvId">Employee ID / Roll Number</label>
+            <input type="text" class="form-control" id="lvId" value="ID: EMP-204">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-bold" for="lvRecipient">Recipient (Manager / Principal)</label>
+            <input type="text" class="form-control" id="lvRecipient" value="HR Manager">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-bold" for="lvOrg">Organization / College</label>
+            <input type="text" class="form-control" id="lvOrg" value="Apex Innovations Ltd">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-bold" for="lvType">Leave Type</label>
+            <select class="form-select" id="lvType">
+              <option value="Medical Leave" selected>Medical Leave</option>
+              <option value="Casual Leave">Casual Leave</option>
+              <option value="Emergency Personal Leave">Emergency Leave</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-bold" for="lvFrom">From Date</label>
+            <input type="date" class="form-control" id="lvFrom" value="2026-12-22">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-bold" for="lvTo">To Date</label>
+            <input type="date" class="form-control" id="lvTo" value="2026-12-25">
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-bold" for="lvReason">Reason</label>
+            <input type="text" class="form-control" id="lvReason" value="viral fever and doctor-advised 3 days of rest">
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-bold" for="lvContact">Emergency Contact</label>
+            <input type="text" class="form-control" id="lvContact" value="+91 98765 00000">
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Exam Cheat-Sheet -->
+      <div data-gen-panel="revision" hidden>
+        <div class="row g-3">
+          <div class="col-md-7">
+            <label class="form-label small fw-bold" for="revTitle">Subject / Chapter Title</label>
+            <input type="text" class="form-control" id="revTitle" value="Physics — Optics & Wave Formulas">
+          </div>
+          <div class="col-md-5">
+            <label class="form-label small fw-bold" for="revExam">Exam / Subtitle</label>
+            <input type="text" class="form-control" id="revExam" value="1-Page Quick Revision Sheet">
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-bold" for="revNotes">Paste Study Notes (use <code>## Heading</code> and <code>- bullet</code>)</label>
+            <textarea class="form-control font-mono small" id="revNotes" rows="10">## Mirror & Lens Equations
+- Mirror Formula: 1/f = 1/v + 1/u (Sign convention: light left -> right)
+- Lens Maker Formula: 1/f = (n - 1)(1/R1 - 1/R2)
+- Linear Magnification: m = hi/ho = -v/u (mirror) | +v/u (lens)
+
+## Wave Optics Key Points
+- Young's Double Slit Fringe Width: beta = (lambda * D) / d
+- Constructive Interference: Path difference = n * lambda
+- Destructive Interference: Path difference = (2n - 1) * lambda / 2
+- Brewster's Law: mu = tan(ip)</textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <button type="button" class="btn btn-primary btn-lg w-100" id="genDownloadPdfBtn">
+          Download Crisp Vector PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- Right: Real-Time A4 Preview -->
+    <div class="a4-preview-frame">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="font-mono small fw-bold text-secondary">LIVE A4 PREVIEW</span>
+        <span class="zero-upload-banner__badge">Vector · Print Ready</span>
+      </div>
+      <div class="a4-paper" id="genLivePreview"></div>
+    </div>
+  </div>
+</div>

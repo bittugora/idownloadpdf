@@ -13,11 +13,14 @@ from django.views.static import serve
 from blog.sitemaps import PostSitemap
 from core.sitemaps import CoreSitemap
 from core.views import offline
+from studio.sitemaps import StudioCoreSitemap, StudioPseoSitemap
 from tools.sitemaps import ToolsSitemap
 
 sitemaps = {
     "posts": PostSitemap,
     "core": CoreSitemap,
+    "studio": StudioCoreSitemap,
+    "pseo": StudioPseoSitemap,
     "tools": ToolsSitemap,
 }
 
@@ -61,6 +64,7 @@ urlpatterns += i18n_patterns(
     path("set-language/", set_language, name="set_language"),
     path(os.getenv("DJANGO_ADMIN_PATH", "admin/").strip("/") + "/", admin.site.urls),
     path("", include("core.urls")),
+    path("", include("studio.urls")),
     path("", include("blog.urls", namespace="blog")),
     path("tools/", include("tools.urls")),
     path("sitemap.xml", sitemap, {"sitemaps": sitemaps}, name="django.contrib.sitemaps.views.sitemap"),

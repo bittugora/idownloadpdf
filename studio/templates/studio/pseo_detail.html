@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ page.title }}{% endblock %}
+{% block extraheads %}
+  <script type="application/ld+json">{{ software_schema|safe }}</script>
+  {% if faq_schema %}
+    <script type="application/ld+json">{{ faq_schema|safe }}</script>
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+<section class="studio-workspace">
+  <div class="container">
+    <nav class="small mb-3 text-center" aria-label="Breadcrumb">
+      <a href="{% url 'core:home' %}">Home</a>
+      <span class="mx-2 text-muted">/</span>
+      <a href="{% url 'studio:guides' %}">Guides</a>
+      <span class="mx-2 text-muted">/</span>
+      <span class="text-secondary">{{ page.h1 }}</span>
+    </nav>
+
+    <header class="studio-header" data-reveal="up">
+      <span class="eyebrow">{{ page.eyebrow }}</span>
+      <h1>{{ page.h1 }}</h1>
+      <p>{{ page.lead }}</p>
+    </header>
+
+    <div class="studio-shell {% if page.tool_type == 'generator' %}studio-shell--wide{% endif %}">
+      <div data-reveal="up" data-reveal-delay="60">
+        {% if page.tool_type == "compress" %}
+          {% include "studio/includes/widget_compress.html" %}
+        {% elif page.tool_type == "redact" %}
+          {% include "studio/includes/widget_redact.html" %}
+        {% elif page.tool_type == "generator" %}
+          {% include "studio/includes/widget_generators.html" %}
+        {% elif page.tool_type == "bills" %}
+          {% include "studio/includes/widget_bills.html" %}
+        {% endif %}
+
+        <!-- Portal Guidelines & Steps -->
+        <div class="row g-4 mt-4">
+          {% if page.guidelines %}
+            <div class="col-md-6">
+              <div class="modern-card h-100">
+                <h2 class="h5 fw-bold mb-3">Portal Guidelines &amp; Privacy Notes</h2>
+                <ul class="small text-secondary ps-3 mb-0" style="display:grid; gap:0.55rem;">
+                  {% for g in page.guidelines %}<li>{{ g }}</li>{% endfor %}
+                </ul>
+              </div>
+            </div>
+          {% endif %}
+          {% if page.steps %}
+            <div class="col-md-6">
+              <div class="modern-card h-100">
+                <h2 class="h5 fw-bold mb-3">How It Works (3 Quick Steps)</h2>
+                <ol class="small text-secondary ps-3 mb-0" style="display:grid; gap:0.55rem;">
+                  {% for s in page.steps %}<li>{{ s }}</li>{% endfor %}
+                </ol>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+
+        {% if page.faqs %}
+          <section class="mt-5" aria-labelledby="faq-heading">
+            <h2 id="faq-heading" class="h4 fw-bold mb-3">Frequently Asked Questions</h2>
+            <div class="faq-list">
+              {% for faq in page.faqs %}
+                <details class="faq-item" {% if forloop.first %}open{% endif %}>
+                  <summary>{{ faq.q }} <span class="font-mono text-muted">+</span></summary>
+                  <p>{{ faq.a }}</p>
+                </details>
+              {% endfor %}
+            </div>
+          </section>
+        {% endif %}
+
+        {% if related_pages %}
+          <section class="mt-5" aria-labelledby="related-heading">
+            <div class="section-head">
+              <div>
+                <h2 id="related-heading">Related Zero-Upload Presets</h2>
+                <p>More pre-configured browser workflows you may need today.</p>
+              </div>
+            </div>
+            <div class="preset-grid">
+              {% for rel in related_pages %}
+                <a class="preset-card spotlight-card" href="{% url 'studio:pseo_detail' rel.slug %}">
+                  <div class="preset-card__meta">
+                    <span class="preset-card__badge">{{ rel.badge_text|default:rel.tool_meta.label }}</span>
+                    <span class="font-mono small text-muted">LOCAL</span>
+                  </div>
+                  <h3>{{ rel.h1 }}</h3>
+                  <p>{{ rel.lead|truncatechars:90 }}</p>
+                </a>
+              {% endfor %}
+            </div>
+          </section>
+        {% endif %}
+      </div>
+
+      {% if page.tool_type != 'generator' %}
+        {% include "studio/includes/sidebar_ad.html" %}
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+  {% if page.tool_type == "compress" %}
+    <script src="{% static 'js/vendor/pdfjs/pdf.min.js' %}" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+    <script src="{% static 'js/studio-compress.js' %}?v=20261221" defer></script>
+  {% elif page.tool_type == "redact" %}
+    <script src="{% static 'js/vendor/pdfjs/pdf.min.js' %}" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+    <script src="{% static 'js/studio-redact.js' %}?v=20261221" defer></script>
+  {% elif page.tool_type == "generator" %}
+    <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+    <script src="{% static 'js/studio-generators.js' %}?v=20261221" defer></script>
+  {% elif page.tool_type == "bills" %}
+    <script src="{% static 'js/vendor/pdfjs/pdf.min.js' %}" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+    <script src="{% static 'js/studio-bills.js' %}?v=20261221" defer></script>
+  {% endif %}
+{% endblock %}
